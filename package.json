@@ -1,0 +1,93 @@
+{
+  "name": "agent-workbench",
+  "version": "0.11.2",
+  "private": true,
+  "description": "Windows 本地多模型协作工作台",
+  "type": "module",
+  "main": "apps/desktop/main.cjs",
+  "author": "Agent Workbench",
+  "packageManager": "pnpm@11.8.0",
+  "engines": {
+    "node": ">=24.13 <25"
+  },
+  "scripts": {
+    "doctor": "node scripts/doctor.ts",
+    "dev": "node scripts/dev.mjs",
+    "desktop:dev": "pnpm build && electron .",
+    "desktop:api": "node scripts/desktop-api.ts",
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/start.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint apps packages scripts tests",
+    "test": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "test:e2e": "playwright test",
+    "test:live": "node scripts/ui-live.ts",
+    "package:win": "pnpm build && node scripts/package.mjs",
+    "smoke:desktop": "node scripts/desktop-smoke.mjs",
+    "demo:open": "node scripts/open-demo.mjs",
+    "validator:add": "node scripts/register-validator.ts",
+    "native:check": "node scripts/native-check.ts",
+    "native:register": "node scripts/register-local.ts",
+    "guided:check": "node scripts/guided-check.ts",
+    "guided:register": "node scripts/register-guided.ts",
+    "project:check": "node scripts/project-check.ts"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.0.0",
+    "@xyflow/react": "^12.0.0",
+    "ajv": "^8.17.1",
+    "fastify": "^5.0.0",
+    "lucide-react": "^0.577.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "@playwright/test": "^1.56.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "electron": "45.6.1",
+    "electron-builder": "^26.0.0",
+    "esbuild": "0.28.2",
+    "eslint": "^9.0.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.0.0",
+    "vite": "^7.0.0",
+    "vitest": "^4.0.0"
+  },
+  "build": {
+    "appId": "local.agentworkbench.desktop",
+    "productName": "Agent Workbench",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "apps/desktop/*.cjs",
+      "package.json",
+      "!node_modules/**"
+    ],
+    "extraResources": [
+      {
+        "from": "dist",
+        "to": "workbench"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "dir"
+      ],
+      "signExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    },
+    "npmRebuild": false
+  }
+}

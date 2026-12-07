@@ -1,0 +1,31 @@
+name: Verify workbench
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.17.0'
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.8.0
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm build
+      - run: pnpm test
+      - run: pnpm test:integration
+      - if: runner.os == 'Linux'
+        run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:e2e
