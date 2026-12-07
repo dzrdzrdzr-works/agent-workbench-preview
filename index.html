@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Workbench Preview · Windows 多 Agent 协作工作台</title>
+  <meta name="description" content="Agent Workbench Preview 是 Windows 多 Agent 协作工作台。按职责组队，用画布编排消息和产物交付，接入 Codex、Antigravity 与 DeepSeek Harness（DSH）。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://dzrdzrdzr-works.github.io/agent-workbench-preview/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Agent Workbench">
+  <meta property="og:title" content="Agent Workbench Preview · Windows 多 Agent 协作工作台">
+  <meta property="og:description" content="把一句任务目标，变成能实际运行、逐项验收的多 Agent 团队画布。">
+  <meta property="og:url" content="https://dzrdzrdzr-works.github.io/agent-workbench-preview/">
+  <style>
+    :root{color-scheme:light;--ink:#142b24;--muted:#425b52;--line:#cbd9d1;--paper:#f7faf7;--white:#fffefa;--accent:#105b49;--tint:#eaf2ec}
+    *,*::before,*::after{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+    a{color:var(--accent);text-underline-offset:.22em}
+    a:focus-visible{outline:3px solid #427d63;outline-offset:4px}
+    .page{width:min(70rem,100% - 3rem);margin-inline:auto}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:.75rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:.6rem;font-weight:730;letter-spacing:-.03em}
+    .mark{display:grid;place-items:center;width:1.85rem;aspect-ratio:1;border-radius:.5rem;color:var(--white);background:var(--accent)}
+    .top nav{display:flex;gap:1.1rem;font-size:.92rem}
+    main{padding:clamp(2rem,6vw,5.5rem) 0 3rem}
+    .hero{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:center;gap:clamp(1.6rem,5vw,4.25rem)}
+    h1,h2,h3,p{margin:0}
+    h1{font-size:clamp(2.5rem,6vw,5.25rem);line-height:.98;letter-spacing:-.065em;text-wrap:balance}
+    .lead{margin-top:1.1rem;font-size:clamp(1.25rem,3.1vw,1.85rem);line-height:1.45;font-weight:660;text-wrap:balance}
+    .summary{margin-top:.8rem;max-width:40rem;color:var(--muted)}
+    .actions{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1.25rem;margin-top:1.4rem}
+    .download{display:inline-block;padding:.55rem .9rem;border-radius:.55rem;background:var(--accent);color:var(--white);font-weight:650;text-decoration:none}
+    .stage{margin:0;padding:1.25rem 1.4rem;border-radius:1rem;border:1px solid var(--line);background:var(--white)}
+    .stage figcaption{font-weight:690}
+    .stage ol{padding-left:1.1rem;margin:.55rem 0}
+    .stage li+li{margin-top:.3rem}
+    .stage p{border-top:1px solid var(--line);padding-top:.65rem;color:var(--muted);font-size:.92rem}
+    .features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;margin-top:clamp(2rem,5vw,4rem);padding-top:1.3rem;border-top:1px solid var(--line)}
+    .features h2{font-size:1.12rem;margin-bottom:.25rem}
+    .features p,.english p{color:var(--muted)}
+    .english{margin-top:2.25rem;padding:1.15rem 1.35rem;background:var(--tint);border-radius:.75rem}
+    .english h2{font-size:1.15rem;margin-bottom:.35rem}
+    footer{margin-top:2rem;border-top:1px solid var(--line);padding-top:.85rem;color:var(--muted);font-size:.88rem}
+    @media(max-width:45rem){.page{width:calc(100% - 2rem)}.hero,.features{grid-template-columns:1fr}.features{gap:1rem}.top nav{gap:.7rem}}
+  </style>
+</head>
+<body class="page">
+  <header class="top">
+    <div class="brand"><span class="mark" aria-hidden="true">A</span>Agent Workbench</div>
+    <nav aria-label="项目链接">
+      <a href="https://github.com/dzrdzrdzr-works/agent-workbench-preview">GitHub</a>
+      <a href="#english" lang="en">English</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="product-name">
+      <div>
+        <h1 id="product-name">Agent Workbench</h1>
+        <p class="lead">把一句任务目标，变成能实际运行、逐项验收的多 Agent 团队画布。</p>
+        <p class="summary">Windows 本地协作工具。配置助手为各岗位写清工作、输入和交付标准，连接本机的 Codex、Antigravity 与 DeepSeek Harness（DSH）。</p>
+        <div class="actions">
+          <a class="download" href="https://github.com/dzrdzrdzr-works/agent-workbench-preview/releases/tag/v0.11.2">下载 Windows x64 预览</a>
+          <a href="https://github.com/dzrdzrdzr-works/agent-workbench-preview#readme">查看源码和使用说明</a>
+        </div>
+      </div>
+      <figure class="stage">
+        <figcaption>DSH 实跑 · 合成账单对账</figcaption>
+        <ol>
+          <li>整理岗交付原始明细。</li>
+          <li>核算岗收到清单后独立求和。</li>
+          <li>复核岗拿到清单和算式后逐笔重算。</li>
+        </ol>
+        <p>三岗交付均已验收。明细 405 元，申报 420 元，差额 15 元。</p>
+      </figure>
+    </section>
+    <section class="features" aria-label="画布如何协作">
+      <article><h2>按职责组队</h2><p>从自然语言目标生成可编辑的计划，每个岗位都有对应的输入、交付物与验收条件。</p></article>
+      <article><h2>两种连线</h2><p>消息连线负责派活与回信。交付连线负责等待上游验收，并把产物交给下游。</p></article>
+      <article><h2>核对实际执行</h2><p>按岗位查看收到的材料、模型回合、工具回执和验收结果。外部 Agent 可通过本机 MCP 接入配置。</p></article>
+    </section>
+    <section id="english" class="english" lang="en" aria-labelledby="english-title">
+      <h2 id="english-title">Agent Workbench Preview for Windows</h2>
+      <p>Turn a natural-language goal into a runnable team canvas for role-based multi-agent orchestration. Connect native Codex, Antigravity, and DeepSeek Harness (DSH) executors, route messages separately from artifact handoffs, and inspect what each role received and delivered.</p>
+    </section>
+    <footer>Agent Workbench · Windows x64 技术预览 v0.11.2</footer>
+  </main>
+</body>
+</html>
