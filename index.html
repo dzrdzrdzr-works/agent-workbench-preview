@@ -1,89 +1,97 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Agent Workbench Preview · Windows 多 Agent 协作工作台</title>
-  <meta name="description" content="Agent Workbench Preview 是 Windows 多 Agent 协作工作台。按职责组队，用画布编排消息和产物交付，接入 Codex、Antigravity 与 DeepSeek Harness（DSH）。">
+  <title>Agent Workbench Preview | Multi-agent teams for Windows</title>
+  <meta name="description" content="Turn a task brief into a runnable multi-agent canvas. Define each agent’s role, route messages and accepted artifacts, and inspect delivery on Windows.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://dzrdzrdzr-works.github.io/agent-workbench-preview/">
+  <link rel="alternate" hreflang="en" href="https://dzrdzrdzr-works.github.io/agent-workbench-preview/">
+  <link rel="alternate" hreflang="zh-CN" href="https://dzrdzrdzr-works.github.io/agent-workbench-preview/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://dzrdzrdzr-works.github.io/agent-workbench-preview/">
+  <link rel="icon" href="./assets/icon.ico" sizes="any">
+  <link rel="stylesheet" href="./styles.css">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Agent Workbench">
-  <meta property="og:title" content="Agent Workbench Preview · Windows 多 Agent 协作工作台">
-  <meta property="og:description" content="把一句任务目标，变成能实际运行、逐项验收的多 Agent 团队画布。">
+  <meta property="og:title" content="Agent Workbench Preview | Multi-agent teams for Windows">
+  <meta property="og:description" content="Turn a task brief into a runnable multi-agent canvas. Define each agent’s role, route messages and accepted artifacts, and inspect delivery on Windows.">
   <meta property="og:url" content="https://dzrdzrdzr-works.github.io/agent-workbench-preview/">
-  <style>
-    :root{color-scheme:light;--ink:#142b24;--muted:#425b52;--line:#cbd9d1;--paper:#f7faf7;--white:#fffefa;--accent:#105b49;--tint:#eaf2ec}
-    *,*::before,*::after{box-sizing:border-box}
-    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
-    a{color:var(--accent);text-underline-offset:.22em}
-    a:focus-visible{outline:3px solid #427d63;outline-offset:4px}
-    .page{width:min(70rem,100% - 3rem);margin-inline:auto}
-    .top{display:flex;justify-content:space-between;align-items:center;gap:.75rem;padding:1rem 0;border-bottom:1px solid var(--line)}
-    .brand{display:flex;align-items:center;gap:.6rem;font-weight:730;letter-spacing:-.03em}
-    .mark{display:grid;place-items:center;width:1.85rem;aspect-ratio:1;border-radius:.5rem;color:var(--white);background:var(--accent)}
-    .top nav{display:flex;gap:1.1rem;font-size:.92rem}
-    main{padding:clamp(2rem,6vw,5.5rem) 0 3rem}
-    .hero{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:center;gap:clamp(1.6rem,5vw,4.25rem)}
-    h1,h2,h3,p{margin:0}
-    h1{font-size:clamp(2.5rem,6vw,5.25rem);line-height:.98;letter-spacing:-.065em;text-wrap:balance}
-    .lead{margin-top:1.1rem;font-size:clamp(1.25rem,3.1vw,1.85rem);line-height:1.45;font-weight:660;text-wrap:balance}
-    .summary{margin-top:.8rem;max-width:40rem;color:var(--muted)}
-    .actions{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1.25rem;margin-top:1.4rem}
-    .download{display:inline-block;padding:.55rem .9rem;border-radius:.55rem;background:var(--accent);color:var(--white);font-weight:650;text-decoration:none}
-    .stage{margin:0;padding:1.25rem 1.4rem;border-radius:1rem;border:1px solid var(--line);background:var(--white)}
-    .stage figcaption{font-weight:690}
-    .stage ol{padding-left:1.1rem;margin:.55rem 0}
-    .stage li+li{margin-top:.3rem}
-    .stage p{border-top:1px solid var(--line);padding-top:.65rem;color:var(--muted);font-size:.92rem}
-    .features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;margin-top:clamp(2rem,5vw,4rem);padding-top:1.3rem;border-top:1px solid var(--line)}
-    .features h2{font-size:1.12rem;margin-bottom:.25rem}
-    .features p,.english p{color:var(--muted)}
-    .english{margin-top:2.25rem;padding:1.15rem 1.35rem;background:var(--tint);border-radius:.75rem}
-    .english h2{font-size:1.15rem;margin-bottom:.35rem}
-    footer{margin-top:2rem;border-top:1px solid var(--line);padding-top:.85rem;color:var(--muted);font-size:.88rem}
-    @media(max-width:45rem){.page{width:calc(100% - 2rem)}.hero,.features{grid-template-columns:1fr}.features{gap:1rem}.top nav{gap:.7rem}}
-  </style>
+  <meta property="og:image" content="https://dzrdzrdzr-works.github.io/agent-workbench-preview/assets/workbench-en.png">
+  <meta property="og:image:alt" content="Agent Workbench canvas showing three completed DeepSeek Harness workers and the three handoff links between them">
 </head>
-<body class="page">
-  <header class="top">
-    <div class="brand"><span class="mark" aria-hidden="true">A</span>Agent Workbench</div>
-    <nav aria-label="项目链接">
-      <a href="https://github.com/dzrdzrdzr-works/agent-workbench-preview">GitHub</a>
-      <a href="#english" lang="en">English</a>
-    </nav>
+<body>
+  <a class="skip-link" href="#content">Skip to main content</a>
+  <header class="site-head">
+    <div class="wrap topbar">
+      <a class="brand" href="./"><img src="./assets/icon.ico" width="30" height="30" alt="">Agent Workbench</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#workflow">Workflow</a>
+        <a href="#example">Real run</a>
+        <a href="https://github.com/dzrdzrdzr-works/agent-workbench-preview/blob/main/docs/DESKTOP_API.md">Documentation</a>
+      </nav>
+      <nav class="locale" aria-label="Language"><span aria-current="page">English</span> <a lang="zh-CN" hreflang="zh-CN" href="./zh/">简体中文</a></nav>
+    </div>
   </header>
-  <main>
-    <section class="hero" aria-labelledby="product-name">
-      <div>
-        <h1 id="product-name">Agent Workbench</h1>
-        <p class="lead">把一句任务目标，变成能实际运行、逐项验收的多 Agent 团队画布。</p>
-        <p class="summary">Windows 本地协作工具。配置助手为各岗位写清工作、输入和交付标准，连接本机的 Codex、Antigravity 与 DeepSeek Harness（DSH）。</p>
-        <div class="actions">
-          <a class="download" href="https://github.com/dzrdzrdzr-works/agent-workbench-preview/releases/tag/v0.11.2">下载 Windows x64 预览</a>
-          <a href="https://github.com/dzrdzrdzr-works/agent-workbench-preview#readme">查看源码和使用说明</a>
+  <main id="content">
+    <section class="hero" aria-labelledby="intro-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="platform">Windows desktop preview</p>
+          <h1 id="intro-title">Turn a task brief into a runnable agent team.</h1>
+          <p>Plan by responsibility, connect agents for replies or deliverables, and see what each role actually received and submitted.</p>
+          <div class="cta">
+            <a class="button primary" href="https://github.com/dzrdzrdzr-works/agent-workbench-preview/releases/download/v0.11.2/Agent-Workbench-Setup-0.11.2-x64.exe">Download for Windows</a>
+            <a class="button secondary" href="https://github.com/dzrdzrdzr-works/agent-workbench-preview">View on GitHub</a>
+          </div>
+          <small class="release-note">Windows x64 · v0.11.2 <a href="https://github.com/dzrdzrdzr-works/agent-workbench-preview/releases/tag/v0.11.2">Release notes &amp; checksums</a></small>
         </div>
+        <figure class="canvas">
+          <a href="./assets/workbench-en.png" aria-label="Open the full execution canvas screenshot"><img src="./assets/workbench-en.png" width="791" height="558" alt="Agent Workbench canvas showing three completed DeepSeek Harness workers and the three handoff links between them" fetchpriority="high"></a>
+          <figcaption><strong>Actual DSH execution canvas</strong><span>Three accepted deliveries</span></figcaption>
+        </figure>
       </div>
-      <figure class="stage">
-        <figcaption>DSH 实跑 · 合成账单对账</figcaption>
-        <ol>
-          <li>整理岗交付原始明细。</li>
-          <li>核算岗收到清单后独立求和。</li>
-          <li>复核岗拿到清单和算式后逐笔重算。</li>
+    </section>
+    <section id="workflow" class="wrap section" aria-labelledby="workflow-title">
+      <h2 id="workflow-title">Define how work moves between agents.</h2>
+      <div class="feature-grid">
+          <article><h3>Give each agent a role.</h3><p>The configuration assistant turns a task brief into editable responsibilities, with inputs, expected deliverables and acceptance criteria for each role.</p></article>
+          <article><h3>Use two kinds of links.</h3><p>Message links carry requests and replies. Handoff links wait for an accepted deliverable and pass its contents to the next role.</p></article>
+          <article><h3>Review what actually ran.</h3><p>Inspect the material each agent received, the model used, tool receipts and the final delivery status.</p></article>
+      </div>
+    </section>
+    <section id="example" class="section example" aria-labelledby="example-title">
+      <div class="wrap example-grid">
+        <div>
+          <h2 id="example-title">One invoice, three independent roles.</h2>
+          <p class="annotation">In a synthetic invoice run on v0.11.2, DeepSeek Harness planned the team and completed all three roles. The reviewer recomputed the total from the original line items and compared it with the calculation.</p>
+          <dl class="totals">
+            <div><dt>Line items</dt><dd>¥405</dd></div>
+            <div><dt>Reported total</dt><dd>¥420</dd></div>
+            <div><dt>Difference</dt><dd>¥15</dd></div>
+          </dl>
+        </div>
+        <ol class="run-steps">
+          <li><span aria-hidden="true">A</span><div><h3>Prepare</h3><p>A handed off the original line items to both the calculator and the reviewer.</p></div></li>
+          <li><span aria-hidden="true">B</span><div><h3>Calculate</h3><p>B used A’s records to calculate the total and report the discrepancy.</p></div></li>
+          <li><span aria-hidden="true">C</span><div><h3>Review</h3><p>C received both handoffs, recomputed the amount and confirmed the difference.</p></div></li>
         </ol>
-        <p>三岗交付均已验收。明细 405 元，申报 420 元，差额 15 元。</p>
-      </figure>
+      </div>
     </section>
-    <section class="features" aria-label="画布如何协作">
-      <article><h2>按职责组队</h2><p>从自然语言目标生成可编辑的计划，每个岗位都有对应的输入、交付物与验收条件。</p></article>
-      <article><h2>两种连线</h2><p>消息连线负责派活与回信。交付连线负责等待上游验收，并把产物交给下游。</p></article>
-      <article><h2>核对实际执行</h2><p>按岗位查看收到的材料、模型回合、工具回执和验收结果。外部 Agent 可通过本机 MCP 接入配置。</p></article>
+    <section class="wrap section setup" aria-labelledby="setup-title">
+      <h2 id="setup-title">Connect your own executors.</h2>
+      <div><p>Install and sign in to Codex, Antigravity or DeepSeek Harness. Detect the executor from Connections &amp; Settings, then open the configuration assistant to draft a team. Workbench stores records locally and runs model calls through the selected executor.</p><a href="https://github.com/dzrdzrdzr-works/agent-workbench-preview/blob/main/docs/DESKTOP_API.md">Read setup and MCP documentation</a></div>
     </section>
-    <section id="english" class="english" lang="en" aria-labelledby="english-title">
-      <h2 id="english-title">Agent Workbench Preview for Windows</h2>
-      <p>Turn a natural-language goal into a runnable team canvas for role-based multi-agent orchestration. Connect native Codex, Antigravity, and DeepSeek Harness (DSH) executors, route messages separately from artifact handoffs, and inspect what each role received and delivered.</p>
-    </section>
-    <footer>Agent Workbench · Windows x64 技术预览 v0.11.2</footer>
   </main>
+  <footer class="site-foot">
+    <div class="wrap footer-row">
+      <p>Agent Workbench · Windows technical preview</p>
+      <nav aria-label="Main navigation">
+        <a href="https://github.com/dzrdzrdzr-works/agent-workbench-preview">GitHub</a>
+        <a href="https://github.com/dzrdzrdzr-works/agent-workbench-preview/releases/tag/v0.11.2">Release notes &amp; checksums</a>
+        <a href="./sitemap.xml">Sitemap</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>
