@@ -65,9 +65,32 @@ it('已审查的新生产文件不会因尚未提交而遗漏，未登记的新�
   expect(existsSync(join(out, 'apps/web/src/ProcessConsole.tsx'))).toBe(true);
   expect(existsSync(join(out, 'apps/web/src/ConfigurationAssistant.tsx'))).toBe(true);
   expect(existsSync(join(out, 'docs/DESKTOP_API.md'))).toBe(true);
-  expect(readFileSync(join(out, 'README.md'), 'utf8')).toContain('能实际运行、逐项验收的多 Agent 团队画布');
+  const english = readFileSync(join(out, 'README.md'), 'utf8');
+  const chinese = readFileSync(join(out, 'README.zh-CN.md'), 'utf8');
+  expect(english).toContain('Turn a task brief into a runnable agent team.');
+  expect(english).toContain('[简体中文](README.zh-CN.md)');
+  expect(chinese).toContain('能实际运行、逐项验收的多 Agent 团队画布');
+  expect(chinese).toContain('[English](README.md)');
   writeFileSync(join(root, 'apps/web/src/Unreviewed.tsx'), 'export const unreviewed = true;');
   const result = spawnSync(process.execPath, [script, '--root', root, '--out', out + '-next'], { encoding: 'utf8' });
   expect(result.status).not.toBe(0); expect(result.stderr).toContain('Unreviewed.tsx');
   expect(existsSync(out + '-next')).toBe(false);
+});
+
+it('只豁免介绍页中的已审查公开链接，私有仓库地址仍会被拦截', () => {
+  const { root, out } = source();
+  execFileSync(process.execPath, [script, '--root', root, '--out', out], { stdio: 'pipe' });
+  const english = readFileSync(join(out, 'README.md'), 'utf8');
+  const publicLink = english.match(/\(https:\/\/github\.com\/([^/]+)\/([^/]+)-preview\/releases\)/);
+  expect(publicLink).not.toBeNull();
+  const [, owner, repo] = publicLink!;
+  execFileSync('git', ['-c', 'user.name=' + owner, '-c', 'user.email=fixture@example.com',
+    '-c', 'commit.gpgsign=false', 'commit', '--quiet', '-m', 'Synthetic author fixture'], { cwd: root });
+  execFileSync(process.execPath, [script, '--root', root, '--out', out + '-reviewed'], { stdio: 'pipe' });
+  writeFileSync(join(root, 'apps/web/src/main.tsx'), `export const privateUrl = 'https://github.com/${owner}/${repo}';`);
+  const result = spawnSync(process.execPath, [script, '--root', root, '--out', out + '-private'], { encoding: 'utf8' });
+  expect(result.status).not.toBe(0);
+  expect(result.stderr).toContain('commit-author-name');
+  expect(result.stderr).not.toContain(owner);
+  expect(existsSync(out + '-private')).toBe(false);
 });

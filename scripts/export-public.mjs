@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, lstatSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { dirname, isAbsolute, relative, resolve, sep } from 'node:path';
+import { previewRepository, previewSite, publicReadmes } from './public-readmes.mjs';
 
 const args = process.argv.slice(2);
 let root = process.cwd();
@@ -17,7 +18,7 @@ if (existsSync(destination)) throw Error('公开快照目录必须尚不存在�
 const git = (...parameters) => execFileSync('git', parameters, { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 const tracked = git('ls-files', '-z').split('\0').filter(Boolean);
 const additions = [
-  'scripts/export-public.mjs', 'tests/unit/public-export.test.ts', 'docs/PUBLICATION.md', 'docs/PROCESS_CONTROL.md', 'docs/ACCOUNTS_AND_CHATS.md',
+  'scripts/export-public.mjs', 'scripts/public-readmes.mjs', 'tests/unit/public-export.test.ts', 'docs/PUBLICATION.md', 'docs/PROCESS_CONTROL.md', 'docs/ACCOUNTS_AND_CHATS.md',
   'apps/web/src/ProcessConsole.tsx', 'packages/adapters/codex-approval.ts', 'packages/adapters/process-events.ts',
   'packages/contracts/process.ts', 'packages/orchestrator/process-control.ts', 'packages/orchestrator/process-view.ts',
   'tests/unit/codex-approval.test.ts', 'tests/unit/process-events.test.ts', 'tests/unit/rpc-wait.test.ts',
@@ -63,6 +64,9 @@ try {
 }
 catch { /* An uncommitted source fixture has no history. */ }
 const genericEmail = value => /@(?:example\.(?:com|org|invalid)|localhost|local)$|@users\.noreply\.github\.com$/i.test(value);
+const publicReadmeFiles = new Set(['README.md', 'README.zh-CN.md', 'scripts/public-readmes.mjs']);
+const publicPreviewLink = new RegExp('(?:' + [previewRepository, previewSite.slice(0, -1)]
+  .map(value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ")(?=$|[\\s/#?)\"'])", 'g');
 const rules = [
   ['private-key', /-----BEGIN (?:[A-Z ]+ )?PRIVATE KEY-----/],
   ['credential', /\b(?:gh[pousr]_[A-Za-z0-9_]{24,}|github_pat_[A-Za-z0-9_]{35,}|sk-(?:proj-)?[A-Za-z0-9_-]{32,}|AIza[\w-]{35})\b/],
@@ -83,70 +87,11 @@ for (const file of candidates) {
   if (file === 'docs/UX.md') content = Buffer.from(content.toString('utf8').replace(/\]\(evidence\/[^)]+\)/g, '](evidence/README.md)'));
   prepared.set(file, content);
 }
-prepared.set('README.md', Buffer.from(`# Agent Workbench
-
-**把一句任务目标，变成能实际运行、逐项验收的多 Agent 团队画布。**
-
-Agent Workbench 是 Windows 优先的本地协作工作台。你决定目标和执行边界，配置助手把它拆成岗位职责和协作关系。启动后，原生 Agent 在各自的会话中工作，画布记录每一步收到了什么、交付了什么。
-
-**提出目标 → 按职责组队 → 预览并启动 → 查看实际交付与验收**
-
-## 画布怎样工作
-
-1. **按职责组队。** 配置助手为每个岗位写清工作、输入、交付物和验收条件。计划先预览并保存为草稿，你可以在画布上调整成员、模型与连线。
-2. **用两种线安排协作。** 消息连线负责派活、交流和回信。交付连线负责等待前置产物，并把已验收的结果作为下游输入。
-3. **接入原生 Agent。** 使用自己安装的 Codex、Antigravity、DeepSeek Harness 等执行器。可选模型及推理档位来自执行器。外部 Agent 可以通过本机 MCP 预览计划、编辑草稿和查询任务，启用启动权限后也可以发起执行。
-4. **逐步核对运行。** 在过程控制台查看已记录的输入、公开工具回执、审批、产物版本和验收结果。运行中的控制适用范围由执行器能力决定。
-
-| 你想做什么 | 画布怎么连 |
-| --- | --- |
-| A 派活给 B，收到回复后继续决定 | A → B 使用「必答」消息连线，B 的回复进入 A 的下一轮。 |
-| B 等 A 交付后接着做 | A → B 使用交付连线，A 的验收产物进入 B 的输入。 |
-
-[画布操作](docs/UX.md) · [配置助手与 MCP 接入](docs/DESKTOP_API.md) · [过程控制与权限边界](docs/PROCESS_CONTROL.md)
-
-## DSH 实跑示例
-
-给配置助手一份合成账单，要求分别整理凭据、核算和复核。三个岗位各自在 DeepSeek Harness 中完成一次执行，工作台验收了三份交付。
-
-\`\`\`mermaid
-flowchart LR
-  A["A · 凭据整理"] -->|清单| B["B · 独立核算"]
-  A -->|原始明细| C["C · 逐笔复核"]
-  B -->|算式与结论| C
-\`\`\`
-
-复核岗同时收到原始明细和核算结果，独立重算出 405 元，确认申报的 420 元高出 15 元。示例使用合成数据，复现条件见 [验证状态](docs/STATUS.md)。
-
-## 开始使用
-
-Windows x64 技术预览的安装包和 SHA-256 校验文件可在 GitHub Releases 下载。安装包的签名状态写在发布说明。
-
-打开应用 → 安装并登录一个原生执行器 → 在「连接与设置」检测 → 打开「配置助手」描述目标 → 预览分工 → 打开任务画布并启动。
-
-源码构建需要 Node 24.13–24.x 和 pnpm 11.8.0。真正运行模型时使用你在原版执行器中的账户。
-
-\`\`\`powershell
-pnpm install --frozen-lockfile
-pnpm desktop:dev
-\`\`\`
-
-浏览器模式先运行 \`pnpm build\` 再运行 \`pnpm start\`。生成 Windows 安装包使用 \`pnpm package:win\`。
-
-## 验证与现状
-
-\`pnpm typecheck\`、\`pnpm lint\`、\`pnpm build\`、\`pnpm test\`、\`pnpm test:integration\`、\`pnpm test:e2e\` 覆盖构建和受控回归。显式启动真实任务会使用所选模型账户的额度。
-
-执行器入口、握手、登录、真实推理和团队协作分别验证。见 [执行器范围](docs/PROVIDERS.md)、[当前状态](docs/STATUS.md)、[验收范围](docs/ACCEPTANCE.md)、[架构](docs/ARCHITECTURE.md) 与 [界面操作](docs/UX.md)。
-
-## 本地数据与公开内容
-
-Windows 工作区默认位于 %LOCALAPPDATA%\\Agent Workbench\\workspace。原版执行器管理其认证，按任务和所选账户处理模型输入。
-
-本仓库提供技术预览源码供查阅。第三方依赖的许可证随依赖附带，桌面包包含 \`THIRD_PARTY_NOTICES.txt\`。公开快照的范围和重建步骤见 [公开说明](docs/PUBLICATION.md)。
-`));
-prepared.set('AGENTS.md', Buffer.from('# 工程约定\n\nWindows 优先，运行数据保存在本地应用数据目录。修改后运行 pnpm typecheck、pnpm test 及相关集成检查。真实模型测试必须显式授权；握手、受控测试与真实推理分别报告。所有执行经持久派发及 fencing 校验。公开内容不得包含凭据、个人路径、聊天、运行数据库、原生会话标识或开发者个人验收原件。\n'));
 const publicVersion = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8')).version ?? '未指定';
+for (const [file, markdown] of Object.entries(publicReadmes(publicVersion))) {
+  prepared.set(file, Buffer.from(markdown));
+}
+prepared.set('AGENTS.md', Buffer.from('# 工程约定\n\nWindows 优先，运行数据保存在本地应用数据目录。修改后运行 pnpm typecheck、pnpm test 及相关集成检查。真实模型测试必须显式授权；握手、受控测试与真实推理分别报告。所有执行经持久派发及 fencing 校验。公开内容不得包含凭据、个人路径、聊天、运行数据库、原生会话标识或开发者个人验收原件。\n'));
 prepared.set('docs/STATUS.md', Buffer.from('# 验证状态\n\n当前为 Windows 技术预览 ' + publicVersion + '。界面、调度、消息路由和权限边界的受控回归见 [验收范围](ACCEPTANCE.md)。\n\n## 真实执行\n\n- DeepSeek Harness 已在隔离测试工作区运行合成账单示例，配置助手保存计划，三岗位各完成一个原生会话并交付，复核岗验证了 405 元明细与 420 元申报的 15 元差额。\n- Codex 和 Google Antigravity 有真实多成员协作记录。OpenCode 已完成一次实际任务、产物验收和原会话恢复。\n- Copilot CLI、Qwen Code 的检查停在登录。Kimi Code 的一次派发没有得到确认终态。其他账户、模型及组合需要分别验证。\n\n## 复现 DSH 示例\n\n安装并登录带 ACP 的 DeepSeek Harness，在「连接与设置」确认执行器，然后在「配置助手」启用职责拆分。输入三项合成支出 120 元、85 元、200 元，申报总额 420 元，要求 DSH 分别担任整理、核算、复核岗位。让核算岗接收整理结果，复核岗接收前两岗的交付。保存草稿，检查三条交付连线后手动启动。\n'));
 prepared.set('docs/PROVIDERS.md', Buffer.from('# 执行器与验证边界\n\n提供 Codex app-server、Google Antigravity ACP、条件适用的旧版 Gemini CLI、DSH、OpenCode、Copilot CLI、Qwen Code、Kimi Code 入口。Claude 不在本项目范围。\n\n程序被发现 → 协议握手 → 登录和模型选择 → 实际模型响应 → 工具回执 → 团队交付，是不同的检查阶段。状态必须分别呈现。当前实测边界见 [状态](STATUS.md)。\n\n原版 CLI 负责认证；工作台不提供或分发开发者账号。模型、参数及能力依安装版本和账户实际回执动态读取。严格限制没有经验证的后端执行能力时拒绝启动；文件工作树不等于操作系统沙箱。工具路由、预算、输出与完成检查在工作台运行时执行，未经过代理的 CLI 内部动作不保证全部可审计。\n\n普通检查不发起模型提示。只有显式真实任务测试才消耗模型额度；不得把受控替身结果当成真实模型验收。\n'));
 prepared.set('docs/ACCEPTANCE.md', Buffer.from('# 验收范围\n\n本公开快照提供源码与可复现的检查入口，不附开发者个人环境的原始回执。\n\n| 检查 | 命令与范围 |\n| --- | --- |\n| 静态检查 | pnpm typecheck；pnpm lint |\n| 单元与协议 | pnpm test；包含受控协议响应 |\n| 调度与恢复 | pnpm test:integration；包含合成材料及故障替身 |\n| 界面 | pnpm build 后运行 pnpm test:e2e；不代表真实模型协作 |\n| Windows 构建 | pnpm package:win；pnpm smoke:desktop |\n| 真实模型 | 显式运行 pnpm test:live 或 native:check --live；需要本人登录且使用模型额度 |\n\n当前仍未完成的验证见 [状态](STATUS.md)。运行成功、模型作答、工具调用和交付验收分别报告。\n'));
@@ -168,7 +113,9 @@ for (const [file, bytes] of prepared) {
   prepared.set(file, Buffer.from(text));
   for (const [kind, pattern] of rules) if (pattern.test(text)) violations.push({ file, kind });
   if (identityEmails.some(email => !genericEmail(email) && text.includes(email))) violations.push({ file, kind: 'commit-author-email' });
-  if (identityNames.some(name => text.includes(name))) violations.push({ file, kind: 'commit-author-name' });
+  // The reviewed public repository and site links may include a historical author name.
+  const authorText = publicReadmeFiles.has(file) ? text.replace(publicPreviewLink, '') : text;
+  if (identityNames.some(name => authorText.includes(name))) violations.push({ file, kind: 'commit-author-name' });
   if (file !== 'pnpm-lock.yaml') {
     const emails = text.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi) ?? [];
     if (emails.some(email => !genericEmail(email))) violations.push({ file, kind: 'contact-address' });
