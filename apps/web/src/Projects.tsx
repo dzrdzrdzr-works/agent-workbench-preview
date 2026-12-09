@@ -20,6 +20,7 @@ declare global {
     workbenchDesktop?: {
       chooseDirectory(): Promise<string | null>;
       setAppearance?(dark: boolean): Promise<boolean>;
+      setLanguage?(language: 'en' | 'zh-CN'): Promise<boolean>;
       getPanelSizes?(): Promise<Record<string, number>>;
       savePanelSizes?(sizes: Record<string, number>): Promise<boolean>;
     };

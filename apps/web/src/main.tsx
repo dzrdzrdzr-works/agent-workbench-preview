@@ -9,7 +9,7 @@ const client = new QueryClient({ defaultOptions: { queries: { retry: false } } }
 async function boot() {
   const key = new URLSearchParams(location.hash.slice(1)).get('open');
   if (key) {
-    history.replaceState(null, '', location.pathname);
+    history.replaceState(null, '', location.pathname + location.search);
     await fetch('/api/unlock', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },

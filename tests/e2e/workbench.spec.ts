@@ -75,7 +75,8 @@ test('语言、主题与可访问表单', async ({ page }) => {
   });
   try {
     await page.goto(srv.origin + '/#open=' + srv.bootstrap);
-    await page.getByRole('button', { name: 'Language' }).click();
+    await page.getByRole('button', { name: '切换到英文' }).click();
+    await expect(page.getByRole('button', { name: 'Switch to Chinese' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Workbench', exact: true })).toBeVisible();
     await page.getByRole('button', { name: 'Teams & responsibilities', exact: true }).click();
     await page.getByRole('button', { name: 'New team', exact: true }).click();

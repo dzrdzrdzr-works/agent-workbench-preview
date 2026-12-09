@@ -333,8 +333,12 @@ export function App() {
               <Search size={16} /><span>{tr('搜索')}</span><kbd>Ctrl K</kbd>
             </button>
             <button className="icon" aria-label={tr('恢复面板默认尺寸')} title={tr('恢复面板默认尺寸')} onClick={resetPanelSizes}><RefreshCw size={16} /></button>
-            <button className="icon language-button" aria-label="Language" onClick={changeLanguage}>
-              {language === 'en' ? tr('中文') : 'EN'}
+            <button
+              className="icon language-button"
+              aria-label={language === 'en' ? 'Switch to Chinese' : '切换到英文'}
+              onClick={changeLanguage}
+            >
+              {language === 'en' ? '中文' : 'EN'}
             </button>
             <button
               className="icon"

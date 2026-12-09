@@ -9,13 +9,13 @@
 给每个 Agent 分好工，决定它拿到什么材料、什么时候开始。</p>
 
 <p align="center">
-  <a href="https://github.com/dzrdzrdzr-works/agent-workbench-preview/releases/download/v0.11.2/Agent-Workbench-Setup-0.11.2-x64.exe"><strong>下载 Windows x64 版</strong></a> ·
+  <a href="https://github.com/dzrdzrdzr-works/agent-workbench-preview/releases/download/v0.11.3/Agent-Workbench-0.11.3-Windows-x64-Portable.zip"><strong>下载 Windows x64 免安装版</strong></a> ·
   <a href="https://dzrdzrdzr-works.github.io/agent-workbench-preview/zh/#demo">体验交互演示</a> ·
   <a href="https://dzrdzrdzr-works.github.io/agent-workbench-preview/zh/">项目主页</a> ·
   <a href="README.md">English</a>
 </p>
 
-<p align="center">Windows x64 技术预览 · v0.11.2 · <a href="https://github.com/dzrdzrdzr-works/agent-workbench-preview/releases/tag/v0.11.2">版本说明与校验值</a> · <a href="docs/USAGE.md#简体中文">使用与数据</a></p>
+<p align="center">Windows x64 技术预览 · v0.11.3 · <a href="https://github.com/dzrdzrdzr-works/agent-workbench-preview/releases/tag/v0.11.3">版本说明与校验值</a> · <a href="docs/USAGE.md#简体中文">使用与数据</a></p>
 
 [![代码复核流程示意，点击进入交互演示](https://dzrdzrdzr-works.github.io/agent-workbench-preview/assets/share-zh.png)](https://dzrdzrdzr-works.github.io/agent-workbench-preview/zh/#demo)
 
@@ -34,8 +34,8 @@
 
 ## 启动第一个团队
 
-1. [安装 Agent Workbench](https://github.com/dzrdzrdzr-works/agent-workbench-preview/releases/download/v0.11.2/Agent-Workbench-Setup-0.11.2-x64.exe)，在本机安装并登录一个支持的编程工具。可以从 Codex、Google Antigravity 或 DeepSeek Harness（DSH）开始。[查看兼容范围](docs/PROVIDERS.md)。
-2. 在「连接与设置」中找到本机工具。打开「配置助手」，选好执行器，再把下面的示例发给它。发出这条请求时，就可能使用所选工具的订阅或 API 额度。
+1. [下载免安装 ZIP](https://github.com/dzrdzrdzr-works/agent-workbench-preview/releases/download/v0.11.3/Agent-Workbench-0.11.3-Windows-x64-Portable.zip)，解压后打开 **Agent Workbench.exe**。首次打开是英文，点右上角 **中文** 就能切换。[查看安装版](https://github.com/dzrdzrdzr-works/agent-workbench-preview/releases/tag/v0.11.3)。
+2. 登录本机工具，然后到「连接与设置」中找到它。打开「配置助手」，选好工具，再把下面的示例发给它。这一步可能使用该账号的订阅或 API 额度。[查看兼容范围](docs/PROVIDERS.md)。
 3. 检查团队草稿，选择测试项目并核对权限，然后启动。点击画布上的成员即可查看输入与交付记录。
 
 ```text

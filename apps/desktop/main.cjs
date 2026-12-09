@@ -1,7 +1,7 @@
 const { app, BrowserWindow, dialog, ipcMain, Menu, Tray } = require('electron');
 const { fork } = require('node:child_process');
-const { join, resolve } = require('node:path');
-const { readFileSync, writeFileSync, renameSync } = require('node:fs');
+const { dirname, join, resolve } = require('node:path');
+const { existsSync, mkdirSync, readFileSync, writeFileSync, renameSync } = require('node:fs');
 let server;
 let tray;
 let closing = false;
@@ -10,7 +10,37 @@ const assets = app.isPackaged ? join(process.resourcesPath, 'workbench') : resol
 const headless = process.argv.includes('--headless');
 const stopHeadless = process.argv.includes('--stop-headless');
 let windowRequested = !headless;
+if (app.isPackaged && existsSync(join(process.resourcesPath, 'workbench-portable'))) {
+  const portableData = join(dirname(process.execPath), 'Workbench Data');
+  process.env.WORKBENCH_SHELL_DATA ||= join(portableData, 'desktop');
+  process.env.WORKBENCH_DATA_DIR ||= join(portableData, 'workspace');
+  mkdirSync(process.env.WORKBENCH_SHELL_DATA, { recursive: true });
+}
 if (process.env.WORKBENCH_SHELL_DATA) app.setPath('userData', process.env.WORKBENCH_SHELL_DATA);
+
+const desktopLabels = {
+  en: {
+    open: 'Open Workbench',
+    hide: 'Hide to tray',
+    quit: 'Quit Workbench',
+    directory: 'Select a project folder',
+    stopped: 'Workbench stopped',
+    exit: 'The local service stopped. Exit code ',
+  },
+  'zh-CN': {
+    open: '打开工作台',
+    hide: '收起到托盘',
+    quit: '退出工作台',
+    directory: '选择本地项目目录',
+    stopped: '服务已退出',
+    exit: '本地服务已退出。退出码 ',
+  },
+};
+const desktopLanguagePath = join(app.getPath('userData'), 'language.txt');
+let desktopLanguage = 'en';
+try {
+  if (readFileSync(desktopLanguagePath, 'utf8').trim() === 'zh-CN') desktopLanguage = 'zh-CN';
+} catch { /* A new desktop profile opens in English. */ }
 if (!app.requestSingleInstanceLock({ headless, stopHeadless }) || stopHeadless) app.quit();
 else {
   app.on('second-instance', (_event, _argv, _cwd, request) => {
@@ -42,7 +72,8 @@ else {
     });
     server.on('exit', (code) => {
       if (!closing) {
-        if (windowRequested) dialog.showErrorBox('服务已退出', '本地服务已退出。退出码 ' + code);
+        const labels = desktopLabels[desktopLanguage];
+        if (windowRequested) dialog.showErrorBox(labels.stopped, labels.exit + code);
         app.exit(code || 1);
       }
     });
@@ -57,14 +88,18 @@ function createTray(msg) {
     console.warn('工作台托盘图标加载失败', error.code ?? error.name);
     return;
   }
-  const show = () => void openWindow(msg);
   tray.setToolTip('Agent Workbench');
-  tray.on('click', show);
-  tray.setContextMenu(Menu.buildFromTemplate([
-    { label: '打开工作台', click: show },
-    { label: '收起到托盘', click: () => BrowserWindow.getAllWindows()[0]?.hide() },
+  tray.on('click', () => void openWindow(msg));
+  updateTrayMenu(msg);
+}
+
+function updateTrayMenu(msg) {
+  const labels = desktopLabels[desktopLanguage];
+  tray?.setContextMenu(Menu.buildFromTemplate([
+    { label: labels.open, click: () => void openWindow(msg) },
+    { label: labels.hide, click: () => BrowserWindow.getAllWindows()[0]?.hide() },
     { type: 'separator' },
-    { label: '退出工作台', click: () => app.quit() },
+    { label: labels.quit, click: () => app.quit() },
   ]));
 }
 
@@ -104,7 +139,7 @@ async function openWindow(msg) {
     )
       return null;
     const selected = await dialog.showOpenDialog(window, {
-      title: '选择本地项目目录',
+      title: desktopLabels[desktopLanguage].directory,
       properties: ['openDirectory'],
     });
     return selected.canceled ? null : (selected.filePaths[0] ?? null);
@@ -129,6 +164,18 @@ async function openWindow(msg) {
   let panelSizes = {};
   try { panelSizes = Object.fromEntries(Object.entries(JSON.parse(readFileSync(layoutPath, 'utf8'))).filter(validSize)); } catch { /* New or invalid preferences use the defaults. */ }
   const localFrame = (event) => event.sender === window.webContents && event.senderFrame === window.webContents.mainFrame && new URL(event.senderFrame.url).origin === msg.origin;
+  ipcMain.handle('workbench:set-language', (event, language) => {
+    if (!localFrame(event) || (language !== 'en' && language !== 'zh-CN')) return false;
+    try {
+      writeFileSync(desktopLanguagePath + '.tmp', language);
+      renameSync(desktopLanguagePath + '.tmp', desktopLanguagePath);
+    } catch {
+      return false;
+    }
+    desktopLanguage = language;
+    updateTrayMenu(msg);
+    return true;
+  });
   ipcMain.handle('workbench:get-panel-sizes', (event) => localFrame(event) ? panelSizes : {});
   ipcMain.handle('workbench:save-panel-sizes', (event, sizes) => {
     if (!localFrame(event) || !sizes || typeof sizes !== 'object' || Array.isArray(sizes)) return false;
@@ -149,7 +196,7 @@ async function openWindow(msg) {
     createTray(msg);
     window.show();
   });
-  await window.loadURL(msg.origin + '/#open=' + msg.bootstrap);
+  await window.loadURL(msg.origin + '/?lang=' + desktopLanguage + '#open=' + msg.bootstrap);
 }
 app.on('window-all-closed', () => app.quit());
 app.on('will-quit', () => tray?.destroy());

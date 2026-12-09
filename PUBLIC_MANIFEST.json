@@ -1,5 +1,5 @@
 {
-  "createdAt": "2026-12-09T05:23:52.499Z",
+  "createdAt": "2026-12-09T06:06:59.054Z",
   "gitHistoryIncluded": false,
   "rawEvidenceIncluded": false,
   "developerScreenshotsIncluded": false,
@@ -33,8 +33,8 @@
     },
     {
       "path": "apps/desktop/main.cjs",
-      "bytes": 6459,
-      "sha256": "0a3738fa909afbd1d100fa3360f433c90e111845d60a81ff28c15ae57f9931e5"
+      "bytes": 8177,
+      "sha256": "ec36ab4488fe4173fea8ec5baa492f5247cecac662c72fe9fa6ba4b17fccd3b8"
     },
     {
       "path": "apps/desktop/package.json",
@@ -43,8 +43,8 @@
     },
     {
       "path": "apps/desktop/preload.cjs",
-      "bytes": 433,
-      "sha256": "cc140d2a2132a5d68930ade0a0535478b7284258b4ece452ea1b6a43d845faa0"
+      "bytes": 518,
+      "sha256": "2564cedd86bd3ce899bd5790695c48ca9f0f2dda8b2057e7e2bab360aaf5a48d"
     },
     {
       "path": "apps/runtime/desktop-api.ts",
@@ -93,8 +93,8 @@
     },
     {
       "path": "apps/web/src/App.tsx",
-      "bytes": 45781,
-      "sha256": "65e2ad78b95cac00fe5ba89ea9cd883f7f5bd132b423a65685da8595b5dd0f59"
+      "bytes": 45883,
+      "sha256": "e9d285a64ac93989c9227ea75b44735efcd8393044ab82fd4a152f4c79d09c77"
     },
     {
       "path": "apps/web/src/AttachmentPicker.tsx",
@@ -223,8 +223,8 @@
     },
     {
       "path": "apps/web/src/Projects.tsx",
-      "bytes": 26625,
-      "sha256": "c97d8feee9f48f64f624f36396a61e0b6f93fb3b4829c367d3dee57c22eb9dea"
+      "bytes": 26689,
+      "sha256": "0df19060d19ce72ec61e414c9647b270dfa8f43b94cf2a76ec86e3abc06d6199"
     },
     {
       "path": "apps/web/src/RecordView.tsx",
@@ -263,13 +263,13 @@
     },
     {
       "path": "apps/web/src/locale.ts",
-      "bytes": 86733,
-      "sha256": "be104cc18c5104417a354dd7399775698bf54cc0530fa86124a2c58ad0be2654"
+      "bytes": 87044,
+      "sha256": "702dd9b05eff1fdcdc593cb5028024502df8ffafca153b21ed101befd4ee4fd0"
     },
     {
       "path": "apps/web/src/main.tsx",
-      "bytes": 812,
-      "sha256": "459c94d7fe07d323dac2606f53bde5ad6aeee9c3831034cae4fb4b45fa4d1c13"
+      "bytes": 830,
+      "sha256": "8cf6fe202e2aea6db0a60011b4ab90c0825856f42db97143ef9bed9d92a57566"
     },
     {
       "path": "apps/web/src/studio.css",
@@ -324,7 +324,7 @@
     {
       "path": "package.json",
       "bytes": 2627,
-      "sha256": "5b606bba015e6e6a7b3ff1e27c43c033bd7430b34da569a77005ab354f60a759"
+      "sha256": "db0e36928e7ca736d6cfde2f19367db9fa18da38dcef60235843b2cf7154841f"
     },
     {
       "path": "packages/adapters/account-check.ts",
@@ -743,8 +743,8 @@
     },
     {
       "path": "scripts/desktop-smoke.mjs",
-      "bytes": 1792,
-      "sha256": "e311f2209fbe493201642a4021362da74189e019ec844b5d098fb6d61474a8d1"
+      "bytes": 2962,
+      "sha256": "fa0e88d89beaaa2eaa517f9695e2243f9ee1459562effdb63a58c230b7b6008d"
     },
     {
       "path": "scripts/dev.mjs",
@@ -823,8 +823,8 @@
     },
     {
       "path": "scripts/public-readmes.mjs",
-      "bytes": 9500,
-      "sha256": "b37b9f0125826cf9ee134fc7f5577dc342b9deb4d912e4a7ee3891b15073523c"
+      "bytes": 9577,
+      "sha256": "6e5795cf359490faa09c438bcacb3aeedf1946b0edc0daa0d2cda627d1a9b2db"
     },
     {
       "path": "scripts/receipt.ts",
@@ -923,8 +923,8 @@
     },
     {
       "path": "tests/e2e/workbench.spec.ts",
-      "bytes": 8322,
-      "sha256": "73dce1cb7bbea9937aa3756d8ca764a4dc3a74ad8ead2955939993d931b6ea1b"
+      "bytes": 8418,
+      "sha256": "10542dfbe1f6dff57c23156afc5e13ec9f6c17422d2af8d79beee918dd12c56d"
     },
     {
       "path": "tests/fixtures/account-codex/agy.js",
@@ -1143,13 +1143,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 5170,
-      "sha256": "19e9b505077f47b11e1fd4caa09c0dd4153cafde5f8c768a8dfe05f5e6fecaee"
+      "bytes": 5324,
+      "sha256": "65e4b8c41951892251e7413225c93782c072e302a242807a710f5fed60fc6520"
     },
     {
       "path": "README.zh-CN.md",
-      "bytes": 5174,
-      "sha256": "5e31b7e4f12deb58a14924c42bee66579706c1b7a105921c6805ed9b7a1abe16"
+      "bytes": 5273,
+      "sha256": "333b82ed73f7d6d6099760ab04f4f979158bc6fa30c5da857793b03179ebbaf0"
     },
     {
       "path": "AGENTS.md",

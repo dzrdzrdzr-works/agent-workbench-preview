@@ -1154,12 +1154,19 @@ Object.assign(english, {
   "应交付": "Deliverables",
   "验收条件": "Acceptance criteria",
 });
-export const language = localStorage.getItem('aw-language') === 'en' ? 'en' : 'zh-CN';
+const storedLanguage = localStorage.getItem('aw-language');
+const desktopLanguage = new URLSearchParams(location.search).get('lang');
+const defaultLanguage = desktopLanguage === 'en' ? 'en' : 'zh-CN';
+export const language = storedLanguage === 'en' || storedLanguage === 'zh-CN' ? storedLanguage : defaultLanguage;
+
 export function tr(text: string) {
   return language === 'en' ? (english[text] ?? text) : text;
 }
-export function changeLanguage() {
-  localStorage.setItem('aw-language', language === 'en' ? 'zh-CN' : 'en');
+
+export async function changeLanguage() {
+  const next = language === 'en' ? 'zh-CN' : 'en';
+  await window.workbenchDesktop?.setLanguage?.(next);
+  localStorage.setItem('aw-language', next);
   location.reload();
 }
 document.documentElement.lang = language;

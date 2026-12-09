@@ -6,8 +6,8 @@ export function publicReadmes(version) {
     ? version : null;
   const releases = previewRepository + '/releases';
   const release = taggedVersion ? `${releases}/tag/v${taggedVersion}` : releases;
-  const installer = taggedVersion
-    ? `${releases}/download/v${taggedVersion}/Agent-Workbench-Setup-${taggedVersion}-x64.exe`
+  const portable = taggedVersion
+    ? `${releases}/download/v${taggedVersion}/Agent-Workbench-${taggedVersion}-Windows-x64-Portable.zip`
     : releases;
   const versionLabel = taggedVersion ? ` · v${taggedVersion}` : '';
 
@@ -23,7 +23,7 @@ Connect the Codex, Antigravity, or DeepSeek Harness CLI you use.<br>
 Give each agent a role and decide what it receives before it starts.</p>
 
 <p align="center">
-  <a href="${installer}"><strong>Download for Windows x64</strong></a> ·
+  <a href="${portable}"><strong>Download Windows x64 portable ZIP</strong></a> ·
   <a href="${previewSite}#demo">Try the interactive demo</a> ·
   <a href="${previewSite}">Website</a> ·
   <a href="README.zh-CN.md">简体中文</a>
@@ -48,8 +48,8 @@ In the interactive example, Codex writes a CSV exporter, DeepSeek Harness tests 
 
 ## Run your first team
 
-1. [Install Agent Workbench](${installer}) and sign in to a supported coding CLI on your machine. Start with Codex, Google Antigravity or DeepSeek Harness (DSH). [Check compatibility](docs/PROVIDERS.md).
-2. Find your CLI in **Connections & Settings**. In the configuration assistant, pick an agent and send it the example below. This step can use your CLI subscription or API quota.
+1. [Download the portable ZIP](${portable}), extract it, and open **Agent Workbench.exe**. The app starts in English. Click **中文** in the top bar to switch. [Find the installer](${release}).
+2. Sign in to your CLI, then find it in **Connections & Settings**. In the configuration assistant, pick an agent and send it the example below. This step can use your CLI subscription or API quota. [Check compatibility](docs/PROVIDERS.md).
 3. Review the draft, choose a test project and check permissions before starting. Select a role on the canvas to inspect its inputs and deliveries.
 
 \`\`\`text
@@ -95,7 +95,7 @@ Run \`pnpm package:win\` to build the Windows installer. The local [desktop API 
 给每个 Agent 分好工，决定它拿到什么材料、什么时候开始。</p>
 
 <p align="center">
-  <a href="${installer}"><strong>下载 Windows x64 版</strong></a> ·
+  <a href="${portable}"><strong>下载 Windows x64 免安装版</strong></a> ·
   <a href="${previewSite}zh/#demo">体验交互演示</a> ·
   <a href="${previewSite}zh/">项目主页</a> ·
   <a href="README.md">English</a>
@@ -120,8 +120,8 @@ Run \`pnpm package:win\` to build the Windows installer. The local [desktop API 
 
 ## 启动第一个团队
 
-1. [安装 Agent Workbench](${installer})，在本机安装并登录一个支持的编程工具。可以从 Codex、Google Antigravity 或 DeepSeek Harness（DSH）开始。[查看兼容范围](docs/PROVIDERS.md)。
-2. 在「连接与设置」中找到本机工具。打开「配置助手」，选好执行器，再把下面的示例发给它。发出这条请求时，就可能使用所选工具的订阅或 API 额度。
+1. [下载免安装 ZIP](${portable})，解压后打开 **Agent Workbench.exe**。首次打开是英文，点右上角 **中文** 就能切换。[查看安装版](${release})。
+2. 登录本机工具，然后到「连接与设置」中找到它。打开「配置助手」，选好工具，再把下面的示例发给它。这一步可能使用该账号的订阅或 API 额度。[查看兼容范围](docs/PROVIDERS.md)。
 3. 检查团队草稿，选择测试项目并核对权限，然后启动。点击画布上的成员即可查看输入与交付记录。
 
 \`\`\`text
