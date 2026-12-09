@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agent Workbench · 让编程 Agent 在同一张画布上协作</title>
-<meta name="description" content="在 Windows 上组织 Codex、Antigravity 和 DeepSeek Harness。指定每个 Agent 收到什么、由谁复核、何时退回修改，逐步查看交付记录。">
+<meta name="description" content="在 Windows 上给 Codex、Antigravity 和 DeepSeek Harness 分工。把测试意见发回原会话，验收后再把成果交给下一位。">
 <link rel="canonical" href="https://dzrdzrdzr-works.github.io/agent-workbench-preview/zh/">
 <link rel="alternate" hreflang="en" href="https://dzrdzrdzr-works.github.io/agent-workbench-preview/">
 <link rel="alternate" hreflang="zh-CN" href="https://dzrdzrdzr-works.github.io/agent-workbench-preview/zh/">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Agent Workbench">
 <meta property="og:title" content="Agent Workbench · 让编程 Agent 在同一张画布上协作">
-<meta property="og:description" content="在 Windows 上组织 Codex、Antigravity 和 DeepSeek Harness。指定每个 Agent 收到什么、由谁复核、何时退回修改，逐步查看交付记录。">
+<meta property="og:description" content="在 Windows 上给 Codex、Antigravity 和 DeepSeek Harness 分工。把测试意见发回原会话，验收后再把成果交给下一位。">
 <meta property="og:url" content="https://dzrdzrdzr-works.github.io/agent-workbench-preview/zh/">
 <meta property="og:image" content="https://dzrdzrdzr-works.github.io/agent-workbench-preview/assets/share-zh.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -32,31 +32,31 @@
 <section class="hero">
 <a class="version" href="https://github.com/dzrdzrdzr-works/agent-workbench-preview/releases/tag/v0.11.2"><i></i>Windows 预览版 · v0.11.2 <span>↗</span></a>
 <h1>让编程 Agent<br>在<em>同一张画布</em>上协作</h1>
-<p>连接 Codex、Antigravity 和 DeepSeek Harness。<br>你决定谁写代码、谁来复核，以及哪些结果可以交给下一位。</p>
-<div class="actions"><a class="button primary" href="https://github.com/dzrdzrdzr-works/agent-workbench-preview/releases/download/v0.11.2/Agent-Workbench-Setup-0.11.2-x64.exe"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M2 3h9v9H2zm11 0h9v9h-9zM2 14h9v8H2zm11 0h9v8h-9z"/></svg>下载 Windows 版</a><a class="button secondary" href="#demo">▷ &nbsp;体验协作演示</a></div>
-<div class="fine">x64 · 安装包未签名 · <a href="https://github.com/dzrdzrdzr-works/agent-workbench-preview/releases/tag/v0.11.2">版本说明与校验值</a></div>
+<p>接上本机的 Codex、Antigravity 或 DeepSeek Harness。<br>谁写代码、谁来复核、哪些材料交给下一位，由你安排。</p>
+<div class="actions"><a class="button primary" href="https://github.com/dzrdzrdzr-works/agent-workbench-preview/releases/download/v0.11.2/Agent-Workbench-Setup-0.11.2-x64.exe"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M2 3h9v9H2zm11 0h9v9h-9zM2 14h9v8H2zm11 0h9v8h-9z"/></svg>下载 Windows x64 版</a><a class="button secondary" href="#demo">▷ &nbsp;体验协作演示</a></div>
+<div class="fine"><a href="https://github.com/dzrdzrdzr-works/agent-workbench-preview/releases/tag/v0.11.2">版本说明与校验值</a> · <a href="https://github.com/dzrdzrdzr-works/agent-workbench-preview/blob/main/docs/USAGE.md#简体中文">使用与数据</a></div>
 </section>
 <section id="demo" aria-label="交互演示">
-<div class="demo-head"><strong>修复 CSV 导出丢失数字 0 的问题</strong><span>流程示意 · 不调用模型</span></div>
+<div class="demo-head"><strong>修复 CSV 导出丢失数字 0 的问题</strong><span>流程示意</span></div>
 <div class="graph"><div class="agent" data-states="正在编写|等待复核|正在返工|已修正"><div class="role"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></svg>实现</div><b>Codex</b><small>正在编写</small></div><div class="wire" aria-hidden="true"></div><div class="agent" data-states="等待提交|测试失败|已反馈|已提供测试"><div class="role"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>测试</div><b>DeepSeek Harness</b><small>等待提交</small></div><div class="wire" aria-hidden="true"></div><div class="agent" data-states="等待复核|暂缓验收|等待修改|第二版通过"><div class="role"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5zM8 12l3 3 5-6"/></svg>验收</div><b>Antigravity</b><small>等待复核</small></div></div>
 <div class="stepbar" role="group" aria-label="选择步骤"><button data-step="0" aria-controls="stage0"><span>01</span> 编写</button><button data-step="1" aria-controls="stage1"><span>02</span> 测试</button><button data-step="2" aria-controls="stage2"><span>03</span> 返工</button><button data-step="3" aria-controls="stage3"><span>04</span> 验收</button></div>
-<div aria-live="polite" aria-atomic="true"><article id="stage0" data-stage="0"><div><h2>Codex 提交第一版修改</h2><p>CSV 导出需要保留数字 0，缺失值才留空。第一版用了 ||，把所有假值都替换成了空字符串。</p><strong>第一版修改 → DeepSeek Harness</strong></div><div class="code"><div>export.js</div><pre><code><span class="add">+ const cell = value =&gt; String(value || "");</span></code></pre></div></article><article id="stage1" data-stage="1"><div><h2>复核时发现数字 0 丢了</h2><p>DeepSeek Harness 用余额为 0 的记录测试，发现导出的单元格为空。它把失败用例发回原会话。</p><strong>失败用例 → Codex</strong></div><div class="code"><div>export.test.js</div><pre><code><span>  expect(cell(0)).toBe("0")</span><span class="del">  FAIL   expected "0", received ""</span></code></pre></div></article><article id="stage2" data-stage="2"><div><h2>Codex 修正空值判断</h2><p>第二版仅在值为 null 或 undefined 时留空。验收时可以同时检查具体修改和回归测试。</p><strong>第二版修改和测试结果 → Antigravity</strong></div><div class="code"><div>export.js</div><pre><code><span class="del">− const cell = value =&gt; String(value || "");</span><span class="add">+ const cell = value =&gt; String(value ?? "");</span></code></pre></div></article><article id="stage3" data-stage="3"><div><h2>复核通过，记录对应版本</h2><p>Antigravity 按原始需求核对第二版代码和测试结果。交付记录可以追溯到通过验收的具体版本。</p><strong>验收通过 → 第二版</strong></div><div class="code"><div>review.txt</div><pre><code><span class="add">  PASS   0 → "0"    null → ""    7 → "7"</span><span>  Accepted   export.js · v2</span></code></pre></div></article></div>
-<div class="advance"><a href="#example">查看真实运行记录 ↓</a><button class="next"></button></div>
+<div aria-live="polite" aria-atomic="true"><article id="stage0" data-stage="0"><div><h2>Codex 提交第一版修改</h2><p>CSV 导出应保留 0 和 false，遇到 null 或 undefined 时留空。第一版用了 ||，把 0 和 false 也导成了空白。</p><strong>第一版修改 → DeepSeek Harness</strong></div><div class="code"><div>export.js</div><pre><code><span class="add">+ const cell = value =&gt; String(value || "");</span></code></pre></div></article><article id="stage1" data-stage="1"><div><h2>复核时发现数字 0 丢了</h2><p>DeepSeek Harness 用余额为 0 的记录测试，发现导出的单元格为空。它把失败用例发回原会话。</p><strong>失败用例 → Codex</strong></div><div class="code"><div>export.test.js</div><pre><code><span>  expect(cell(0)).toBe("0")</span><span class="del">  FAIL   expected "0", received ""</span></code></pre></div></article><article id="stage2" data-stage="2"><div><h2>Codex 修正空值判断</h2><p>第二版仅在值为 null 或 undefined 时留空。验收时可以同时检查具体修改和回归测试。</p><strong>第二版修改和测试结果 → Antigravity</strong></div><div class="code"><div>export.js</div><pre><code><span class="del">− const cell = value =&gt; String(value || "");</span><span class="add">+ const cell = value =&gt; String(value ?? "");</span></code></pre></div></article><article id="stage3" data-stage="3"><div><h2>第二版通过复核</h2><p>Antigravity 收到改过的代码和四项测试结果，确认导出的内容符合要求。</p></div><div class="code"><div>review.txt</div><pre><code><span class="add">  PASS   0 → "0"</span><span class="add">  PASS   false → "false"</span><span class="add">  PASS   null → ""</span><span class="add">  PASS   undefined → ""</span><span>  Accepted   export.js · v2</span></code></pre></div></article></div>
+<div class="advance"><a href="#example">看一次桌面实测 ↓</a><button class="next"></button></div>
 </section></div></div>
 <section class="wrap features" id="workflow" aria-label="工作流程"><div><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></svg><h2>按任务组队</h2><p>描述目标，配置助手生成分工草稿。你可以调整每个职责、选用的执行器和验收条件。</p></div><div><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><h2>指定传递内容</h2><p>需要回答时，用消息连线。下游必须拿到合格结果才能开始时，用交付连线。</p></div><div><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5zM8 12l3 3 5-6"/></svg><h2>沿记录复核</h2><p>点开步骤，核对实际输入、工具回执和交付状态。需要介入时，可以暂停后续派发，或要求修改。</p></div></section>
 <section class="evidence" id="example"><div class="wrap split">
-<div><div class="eyebrow">真实运行 / v0.11.2</div>
+<div><div class="eyebrow">桌面实测 · v0.11.2</div>
 <h2>复核者到底收到了什么？</h2>
-<p>这次实测使用了三个独立的 DeepSeek Harness 会话核对一份模拟报销单。A 把原始明细交给 B 和 C，B 再把计算过程交给 C。</p>
+<p>三个独立的 DeepSeek Harness 会话核对了一份合成报销单。A 把原始明细交给 B 和 C，B 再把计算过程交给 C。</p>
 <p>C 可以直接根据原始明细复算。三笔合计 405 元，比申报的 420 元少 15 元。三个岗位均通过交付验收。</p>
-<a class="text" href="https://github.com/dzrdzrdzr-works/agent-workbench-preview/blob/main/docs/STATUS.md">查看验证记录 ↗</a></div>
-<figure><a href="../assets/workbench-zh.png"><img loading="lazy" src="../assets/workbench-zh.png" width="791" height="558" alt="真实画布，A 向 B、C 交付，B 向 C 交付"></a><figcaption>桌面实拍 · 点击查看原图 ↗</figcaption></figure>
+<a class="text" href="https://github.com/dzrdzrdzr-works/agent-workbench-preview/blob/main/docs/STATUS.md">查看实测摘要 ↗</a></div>
+<figure><a href="../assets/workbench-zh.png"><img loading="lazy" src="../assets/workbench-zh.png" width="791" height="558" alt="三个岗位验收完成后的桌面画布"></a><figcaption>桌面画布局部 · 查看图片 ↗</figcaption></figure>
 </div></section>
 <section class="wrap start" id="start"><div class="eyebrow">快速上手</div><h2>运行你的第一个团队</h2>
 <div class="split"><ol><li><b>接入执行器</b><p>安装 Windows 预览版，登录所用的原生 CLI，再到「连接与设置」中检测。复现实测示例需要 DeepSeek Harness。</p></li>
-<li><b>生成协作草稿</b><p>将示例任务粘贴到配置助手。启动前核对三个岗位、交付连线和验收条件。</p></li>
+<li><b>生成协作草稿</b><p>把示例任务发给配置助手。这一步可能使用所选工具的账户额度。启动前，核对三个岗位和三条交付连线。</p></li>
 <li><b>核对最终交付</b><p>启动任务并打开 C 的输入，找到原始明细和 B 的计算过程，再与最终报告核对。</p></li></ol>
-<div><div class="sample"><b>示例任务</b><p id="prompt">请用 DeepSeek Harness 创建三个独立会话。A 整理三笔明细（120、85、200 元）和申报总额（420 元），将原始记录交给 B 和 C。B 加总明细，将计算过程交给 C。C 根据 A 的原始记录重新计算，核对 B 的结果。最终报告必须包含明细合计、申报总额和差额才能通过验收。</p><button hidden id="copy" aria-live="polite">复制任务</button></div><p class="privacy">工作台在本机保存运行记录。所选 CLI 可能将数据发送给服务提供方，并消耗你的订阅或 API 额度。</p></div></div>
+<div><div class="sample"><b>示例任务</b><p id="prompt">请用 DeepSeek Harness 创建三个独立会话。A 整理三笔明细（120、85、200 元）和申报总额（420 元），将原始记录交给 B 和 C。B 加总明细，将计算过程交给 C。C 根据 A 的原始记录重新计算，核对 B 的结果。最终报告必须包含明细合计、申报总额和差额才能通过验收。</p><button hidden id="copy" aria-live="polite">复制任务</button></div><p class="privacy">工作台把运行记录保存在本机。任务材料可能随模型调用交给服务提供方。<a href="https://github.com/dzrdzrdzr-works/agent-workbench-preview/blob/main/docs/USAGE.md#简体中文">查看数据说明</a>。</p></div></div>
 <div class="resources"><a href="https://github.com/dzrdzrdzr-works/agent-workbench-preview/blob/main/docs/PROVIDERS.md">执行器兼容性 ↗</a><a href="https://github.com/dzrdzrdzr-works/agent-workbench-preview/blob/main/docs/PROCESS_CONTROL.md">过程控制 ↗</a><a href="https://github.com/dzrdzrdzr-works/agent-workbench-preview/blob/main/docs/DESKTOP_API.md">API &amp; MCP ↗</a><a href="https://github.com/dzrdzrdzr-works/agent-workbench-preview/issues">反馈问题 ↗</a></div></section>
 </main>
 <footer><div class="wrap bar"><a class="brand" href="./"><img width="32" height="32" alt="" src="../assets/mark.svg">Agent Workbench</a><a href="https://github.com/dzrdzrdzr-works/agent-workbench-preview">在 GitHub 查看源码 ↗</a><a href="https://github.com/dzrdzrdzr-works/agent-workbench-preview/releases/tag/v0.11.2">版本下载 ↗</a></div></footer>
