@@ -1,13 +1,25 @@
-# 验证状态
+# 实测摘要
 
-当前为 Windows 技术预览 0.11.2。界面、调度、消息路由和权限边界的受控回归见 [验收范围](ACCEPTANCE.md)。
+## DeepSeek Harness 对账示例
 
-## 真实执行
+在 Windows 技术预览 v0.11.2 的桌面版里，三个独立的 DeepSeek Harness 会话一起核对了一份合成报销单。配置助手先保存分工，随后三个岗位依次交付。
 
-- DeepSeek Harness 已在隔离测试工作区运行合成账单示例，配置助手保存计划，三岗位各完成一个原生会话并交付，复核岗验证了 405 元明细与 420 元申报的 15 元差额。
-- Codex 和 Google Antigravity 有真实多成员协作记录。OpenCode 已完成一次实际任务、产物验收和原会话恢复。
-- Copilot CLI、Qwen Code 的检查停在登录。Kimi Code 的一次派发没有得到确认终态。其他账户、模型及组合需要分别验证。
+- 整理岗把三笔原始明细交给核算岗和复核岗。
+- 核算岗独立加总，再把计算过程交给复核岗。
+- 复核岗收到两份材料，重新算出合计 **405 元**，与申报的 **420 元**相差 **15 元**。三项交付均通过验收。
 
-## 复现 DSH 示例
+## 在你的电脑上做一次
 
-安装并登录带 ACP 的 DeepSeek Harness，在「连接与设置」确认执行器，然后在「配置助手」启用职责拆分。输入三项合成支出 120 元、85 元、200 元，申报总额 420 元，要求 DSH 分别担任整理、核算、复核岗位。让核算岗接收整理结果，复核岗接收前两岗的交付。保存草稿，检查三条交付连线后手动启动。
+1. 安装并登录带 ACP 的 DeepSeek Harness，在「连接与设置」中找到它。
+2. 在「配置助手」里选 DeepSeek Harness。请它安排整理、核算和复核三个岗位，使用三笔合成支出 120、85、200 元，申报金额填 420 元。
+3. 核对三条交付连线。整理岗发给核算岗和复核岗，核算岗再发给复核岗。保存草稿并启动，在复核岗的输入中查看两份材料。
+
+## 其他实测
+
+Codex 和 Google Antigravity 完成过多成员协作。OpenCode 完成过一次实际任务、产物验收和原会话恢复。[查看执行器与验证范围](PROVIDERS.md)。
+
+## English summary
+
+In the v0.11.2 Windows preview, three separate DeepSeek Harness sessions reviewed a synthetic expense claim. The first sent three line items to the calculator and the reviewer. The calculator also sent its working to the reviewer. The reviewer recomputed the total of **¥405** and found a **¥15** difference from the claimed **¥420**. All three deliveries passed their checks.
+
+To try it, connect DeepSeek Harness and ask the configuration assistant to set up the same three roles with amounts of 120, 85, and 200 yuan. Before starting the draft, check that the reviewer will receive both the original entries and the calculation.

@@ -1,5 +1,5 @@
 {
-  "createdAt": "2026-12-09T02:59:37.162Z",
+  "createdAt": "2026-12-09T05:23:52.499Z",
   "gitHistoryIncluded": false,
   "rawEvidenceIncluded": false,
   "developerScreenshotsIncluded": false,
@@ -278,8 +278,8 @@
     },
     {
       "path": "docs/ACCOUNTS_AND_CHATS.md",
-      "bytes": 6747,
-      "sha256": "c3d31ad1fae395c4e97ac829764221fc309df66159b7de45949fcb7d6c37d986"
+      "bytes": 6586,
+      "sha256": "a681424de736d75619b3bbf97d7a19cf5bd55e1498bfd9a5dd9c54b8c775d7b9"
     },
     {
       "path": "docs/ARCHITECTURE.md",
@@ -300,6 +300,11 @@
       "path": "docs/PUBLICATION.md",
       "bytes": 2074,
       "sha256": "2232b89fef69c62930ba1fbe372e7004e4b9fc032bc3339d1b514f33f5a168ab"
+    },
+    {
+      "path": "docs/USAGE.md",
+      "bytes": 1755,
+      "sha256": "5341880b9bfd1e8c1b3a1ea734a76eb2bd3ec447a66dc55551c96f66b4f3a09c"
     },
     {
       "path": "docs/UX.md",
@@ -758,8 +763,8 @@
     },
     {
       "path": "scripts/export-public.mjs",
-      "bytes": 15410,
-      "sha256": "4f8af5a655343dd95230234fc432275ede2d3ab53e4b270a22c91c327eca6d9d"
+      "bytes": 15769,
+      "sha256": "31d979cb0830bd6ceca5ecf6afc6d5a18b6bc3c89262ae34702960b54eca1e80"
     },
     {
       "path": "scripts/guided-check.ts",
@@ -818,8 +823,8 @@
     },
     {
       "path": "scripts/public-readmes.mjs",
-      "bytes": 9443,
-      "sha256": "9f8adf414d0cd6c44361ae523664b5862b4bb2fb2ba300e037a7e2ad7a0b0878"
+      "bytes": 9500,
+      "sha256": "b37b9f0125826cf9ee134fc7f5577dc342b9deb4d912e4a7ee3891b15073523c"
     },
     {
       "path": "scripts/receipt.ts",
@@ -1138,13 +1143,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 5175,
-      "sha256": "a1466a9a63d649c973ee5b073ca1d938a424f5c367f8cc0f9e0e0c915a3128ec"
+      "bytes": 5170,
+      "sha256": "19e9b505077f47b11e1fd4caa09c0dd4153cafde5f8c768a8dfe05f5e6fecaee"
     },
     {
       "path": "README.zh-CN.md",
-      "bytes": 5200,
-      "sha256": "a8792e64dd5272843343317d07d3b2838f49f4310b906e9795ad46e34250b08a"
+      "bytes": 5174,
+      "sha256": "5e31b7e4f12deb58a14924c42bee66579706c1b7a105921c6805ed9b7a1abe16"
     },
     {
       "path": "AGENTS.md",
@@ -1153,18 +1158,18 @@
     },
     {
       "path": "docs/STATUS.md",
-      "bytes": 1098,
-      "sha256": "8b3ac9a686629921285b17f53f6704a4f3080bd81306bbc2c5ac19716c808915"
+      "bytes": 1826,
+      "sha256": "3370f32dbc675ee988ac04de54382739a8db87066ea90cadc843cd5447697767"
     },
     {
       "path": "docs/PROVIDERS.md",
-      "bytes": 968,
-      "sha256": "1b73c29f79424440d0ac076d2b936ae9fa34732bf3e22d9c5f94727687a13e62"
+      "bytes": 848,
+      "sha256": "39ef385e63206b3a5690e63c7fceb688dd63d4fc1ba7e45d34e88f3a7c836258"
     },
     {
       "path": "docs/ACCEPTANCE.md",
-      "bytes": 725,
-      "sha256": "266a208aac7f412aa0757ccd8f5f6a268b684243d4ac3c8bd7f2d49cca2abb2e"
+      "bytes": 594,
+      "sha256": "fea7a069c718f14260a8140596db4bc280405279d99e25d829d11f5ab2f7ea06"
     },
     {
       "path": "docs/IMPLEMENTATION_PLAN.md",
@@ -1173,8 +1178,8 @@
     },
     {
       "path": "docs/evidence/README.md",
-      "bytes": 336,
-      "sha256": "455830f41515eb1c0373f23e7fe98943aae31a904f35a60d2ea689e5b95c5d2d"
+      "bytes": 225,
+      "sha256": "57be92b313e598d19f93206b0bd833696de3844aa347de36796df287c20e40d4"
     },
     {
       "path": "docs/REQUIREMENTS.md",

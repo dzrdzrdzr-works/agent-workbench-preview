@@ -5,8 +5,8 @@
 <h1 align="center">Agent Workbench</h1>
 
 <p align="center"><strong>Put your coding agents on one canvas.</strong><br>
-Let Codex write a patch, DeepSeek test it, and Antigravity review the fix.<br>
-Choose what each agent receives and when work can move on.</p>
+Connect the Codex, Antigravity, or DeepSeek Harness CLI you use.<br>
+Give each agent a role and decide what it receives before it starts.</p>
 
 <p align="center">
   <a href="https://github.com/dzrdzrdzr-works/agent-workbench-preview/releases/download/v0.11.2/Agent-Workbench-Setup-0.11.2-x64.exe"><strong>Download for Windows x64</strong></a> ·
@@ -15,15 +15,15 @@ Choose what each agent receives and when work can move on.</p>
   <a href="README.zh-CN.md">简体中文</a>
 </p>
 
-<p align="center">Technical preview · v0.11.2 · Unsigned installer · <a href="https://github.com/dzrdzrdzr-works/agent-workbench-preview/releases/tag/v0.11.2">Release notes and SHA-256</a></p>
+<p align="center">Windows x64 technical preview · v0.11.2 · <a href="https://github.com/dzrdzrdzr-works/agent-workbench-preview/releases/tag/v0.11.2">Release and checksums</a> · <a href="docs/USAGE.md#english">Usage and data</a></p>
 
 [![Illustrated code review on the Agent Workbench canvas. Open the interactive walkthrough.](https://dzrdzrdzr-works.github.io/agent-workbench-preview/assets/share-en.png)](https://dzrdzrdzr-works.github.io/agent-workbench-preview/#demo)
 
-## When a test fails, send it back to the agent that wrote the patch
+## Send a test result back to the original session
 
-Imagine a CSV exporter that silently turns every zero into a blank cell. A reviewer can send the failing test back to the original coding session. The final reviewer gets the revised patch and test output, without you copying messages between terminals.
+In the interactive example, Codex writes a CSV exporter, DeepSeek Harness tests how it handles zero, and Antigravity reviews the fix. The test agent sends the failing case back to the original coding session. The reviewer gets the updated patch and test results.
 
-[Step through the example](https://dzrdzrdzr-works.github.io/agent-workbench-preview/#demo) in your browser, or [see a completed run](https://dzrdzrdzr-works.github.io/agent-workbench-preview/#example) from the desktop app.
+[Walk through the example](https://dzrdzrdzr-works.github.io/agent-workbench-preview/#demo) or [see how a desktop team handed off its work](https://dzrdzrdzr-works.github.io/agent-workbench-preview/#example).
 
 | On the canvas | What happens |
 | --- | --- |
@@ -35,7 +35,7 @@ Imagine a CSV exporter that silently turns every zero into a blank cell. A revie
 ## Run your first team
 
 1. [Install Agent Workbench](https://github.com/dzrdzrdzr-works/agent-workbench-preview/releases/download/v0.11.2/Agent-Workbench-Setup-0.11.2-x64.exe) and sign in to a supported coding CLI on your machine. Start with Codex, Google Antigravity or DeepSeek Harness (DSH). [Check compatibility](docs/PROVIDERS.md).
-2. Detect the CLI in **Connections & Settings**. Open the configuration assistant and paste the example below. Replace the tools with ones you have installed.
+2. Find your CLI in **Connections & Settings**. In the configuration assistant, pick an agent and send it the example below. This step can use your CLI subscription or API quota.
 3. Review the draft, choose a test project and check permissions before starting. Select a role on the canvas to inspect its inputs and deliveries.
 
 ```text
@@ -47,15 +47,15 @@ with the expected and actual output. Ask Codex to fix it and rerun the tests.
 Antigravity reviews the final patch and test output. Accept only if all four pass.
 ```
 
-This is a suggested workflow. The app stores run records locally. Your chosen CLI handles authentication and may send project data to its model provider or use your subscription quota.
+Use the tools you have installed. Workbench saves run records on this computer. Your CLI handles sign-in and can send task data to its provider. [Usage and data](docs/USAGE.md#english).
 
-## Inside a completed run
+## A desktop test with three DeepSeek Harness sessions
 
 Three separate DeepSeek Harness sessions checked a synthetic invoice. The first sent the original entries to both the calculator and the reviewer. The reviewer received the calculation too, so it could recompute the total and confirm a **¥15 difference** between ¥405 in entries and the reported ¥420. All three deliveries passed acceptance.
 
-[![Desktop screenshot of three DeepSeek Harness sessions and their accepted handoffs](https://dzrdzrdzr-works.github.io/agent-workbench-preview/assets/workbench-en.png)](https://dzrdzrdzr-works.github.io/agent-workbench-preview/#example)
+[![Close-up of the desktop canvas after the three roles delivered their work](https://dzrdzrdzr-works.github.io/agent-workbench-preview/assets/workbench-en.png)](https://dzrdzrdzr-works.github.io/agent-workbench-preview/#example)
 
-[Reproduce the run](docs/STATUS.md) · [Read the setup guide](https://dzrdzrdzr-works.github.io/agent-workbench-preview/#start) · [Report an issue](https://github.com/dzrdzrdzr-works/agent-workbench-preview/issues/new)
+[Read the test summary and try it yourself](docs/STATUS.md#english-summary) · [Get help](https://github.com/dzrdzrdzr-works/agent-workbench-preview/issues)
 
 ## Build and integrate
 

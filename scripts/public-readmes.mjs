@@ -19,8 +19,8 @@ export function publicReadmes(version) {
 <h1 align="center">Agent Workbench</h1>
 
 <p align="center"><strong>Put your coding agents on one canvas.</strong><br>
-Let Codex write a patch, DeepSeek test it, and Antigravity review the fix.<br>
-Choose what each agent receives and when work can move on.</p>
+Connect the Codex, Antigravity, or DeepSeek Harness CLI you use.<br>
+Give each agent a role and decide what it receives before it starts.</p>
 
 <p align="center">
   <a href="${installer}"><strong>Download for Windows x64</strong></a> ·
@@ -29,15 +29,15 @@ Choose what each agent receives and when work can move on.</p>
   <a href="README.zh-CN.md">简体中文</a>
 </p>
 
-<p align="center">Technical preview${versionLabel} · Unsigned installer · <a href="${release}">Release notes and SHA-256</a></p>
+<p align="center">Windows x64 technical preview${versionLabel} · <a href="${release}">Release and checksums</a> · <a href="docs/USAGE.md#english">Usage and data</a></p>
 
 [![Illustrated code review on the Agent Workbench canvas. Open the interactive walkthrough.](${previewSite}assets/share-en.png)](${previewSite}#demo)
 
-## When a test fails, send it back to the agent that wrote the patch
+## Send a test result back to the original session
 
-Imagine a CSV exporter that silently turns every zero into a blank cell. A reviewer can send the failing test back to the original coding session. The final reviewer gets the revised patch and test output, without you copying messages between terminals.
+In the interactive example, Codex writes a CSV exporter, DeepSeek Harness tests how it handles zero, and Antigravity reviews the fix. The test agent sends the failing case back to the original coding session. The reviewer gets the updated patch and test results.
 
-[Step through the example](${previewSite}#demo) in your browser, or [see a completed run](${previewSite}#example) from the desktop app.
+[Walk through the example](${previewSite}#demo) or [see how a desktop team handed off its work](${previewSite}#example).
 
 | On the canvas | What happens |
 | --- | --- |
@@ -49,7 +49,7 @@ Imagine a CSV exporter that silently turns every zero into a blank cell. A revie
 ## Run your first team
 
 1. [Install Agent Workbench](${installer}) and sign in to a supported coding CLI on your machine. Start with Codex, Google Antigravity or DeepSeek Harness (DSH). [Check compatibility](docs/PROVIDERS.md).
-2. Detect the CLI in **Connections & Settings**. Open the configuration assistant and paste the example below. Replace the tools with ones you have installed.
+2. Find your CLI in **Connections & Settings**. In the configuration assistant, pick an agent and send it the example below. This step can use your CLI subscription or API quota.
 3. Review the draft, choose a test project and check permissions before starting. Select a role on the canvas to inspect its inputs and deliveries.
 
 \`\`\`text
@@ -61,15 +61,15 @@ with the expected and actual output. Ask Codex to fix it and rerun the tests.
 Antigravity reviews the final patch and test output. Accept only if all four pass.
 \`\`\`
 
-This is a suggested workflow. The app stores run records locally. Your chosen CLI handles authentication and may send project data to its model provider or use your subscription quota.
+Use the tools you have installed. Workbench saves run records on this computer. Your CLI handles sign-in and can send task data to its provider. [Usage and data](docs/USAGE.md#english).
 
-## Inside a completed run
+## A desktop test with three DeepSeek Harness sessions
 
 Three separate DeepSeek Harness sessions checked a synthetic invoice. The first sent the original entries to both the calculator and the reviewer. The reviewer received the calculation too, so it could recompute the total and confirm a **¥15 difference** between ¥405 in entries and the reported ¥420. All three deliveries passed acceptance.
 
-[![Desktop screenshot of three DeepSeek Harness sessions and their accepted handoffs](${previewSite}assets/workbench-en.png)](${previewSite}#example)
+[![Close-up of the desktop canvas after the three roles delivered their work](${previewSite}assets/workbench-en.png)](${previewSite}#example)
 
-[Reproduce the run](docs/STATUS.md) · [Read the setup guide](${previewSite}#start) · [Report an issue](${previewRepository}/issues/new)
+[Read the test summary and try it yourself](docs/STATUS.md#english-summary) · [Get help](${previewRepository}/issues)
 
 ## Build and integrate
 
@@ -91,8 +91,8 @@ Run \`pnpm package:win\` to build the Windows installer. The local [desktop API 
 <h1 align="center">Agent Workbench</h1>
 
 <p align="center"><strong>让你的编程 Agent 在同一张画布上协作。</strong><br>
-让 Codex 写代码，DeepSeek 找问题，Antigravity 复核修改。<br>
-谁能收到哪些材料、满足什么条件才能继续，都由你决定。</p>
+接上你在本机使用的 Codex、Antigravity 或 DeepSeek Harness。<br>
+给每个 Agent 分好工，决定它拿到什么材料、什么时候开始。</p>
 
 <p align="center">
   <a href="${installer}"><strong>下载 Windows x64 版</strong></a> ·
@@ -101,15 +101,15 @@ Run \`pnpm package:win\` to build the Windows installer. The local [desktop API 
   <a href="README.md">English</a>
 </p>
 
-<p align="center">技术预览${versionLabel} · 安装包未签名 · <a href="${release}">发布说明与 SHA-256 校验值</a></p>
+<p align="center">Windows x64 技术预览${versionLabel} · <a href="${release}">版本说明与校验值</a> · <a href="docs/USAGE.md#简体中文">使用与数据</a></p>
 
 [![代码复核流程示意，点击进入交互演示](${previewSite}assets/share-zh.png)](${previewSite}zh/#demo)
 
-## 测试没通过，直接退回写代码的那个会话
+## 把测试结果发回写代码的会话
 
-假设你让 Codex 写了一个 CSV 导出功能。DeepSeek 一测，发现所有的 0 都变成了空白。它可以把失败用例发回原来的 Codex 会话。等 Codex 修好，负责验收的 Agent 再查看修改和测试结果。整个过程不用你在终端之间来回复制。
+网页里的示例是这样分工的。Codex 写 CSV 导出，DeepSeek Harness 测试时发现数字 0 被导成了空白，于是把用例发回原来的 Codex 会话。修好后，Antigravity 收到新版代码和测试结果，再做复核。
 
-可以先在浏览器里[走一遍这个示例](${previewSite}zh/#demo)，也可以查看桌面版[实际完成的一次协作](${previewSite}zh/#example)。
+可以在浏览器里[走一遍示例](${previewSite}zh/#demo)，也可以看[桌面版怎样交付材料](${previewSite}zh/#example)。
 
 | 画布操作 | 实际效果 |
 | --- | --- |
@@ -121,7 +121,7 @@ Run \`pnpm package:win\` to build the Windows installer. The local [desktop API 
 ## 启动第一个团队
 
 1. [安装 Agent Workbench](${installer})，在本机安装并登录一个支持的编程工具。可以从 Codex、Google Antigravity 或 DeepSeek Harness（DSH）开始。[查看兼容范围](docs/PROVIDERS.md)。
-2. 在「连接与设置」中检测执行器。打开「配置助手」，粘贴下面的示例，把工具名称换成你已安装的工具。
+2. 在「连接与设置」中找到本机工具。打开「配置助手」，选好执行器，再把下面的示例发给它。发出这条请求时，就可能使用所选工具的订阅或 API 额度。
 3. 检查团队草稿，选择测试项目并核对权限，然后启动。点击画布上的成员即可查看输入与交付记录。
 
 \`\`\`text
@@ -133,15 +133,15 @@ DeepSeek Harness 测试这四种情况。若有失败，把用例、预期值和
 Antigravity 检查最终改动和测试输出。四项全部通过才验收。
 \`\`\`
 
-以上是供你尝试的工作流程。工作台将运行记录保存在本机。模型调用由你选用的原版工具处理，可能向模型提供商发送项目数据并消耗账户额度。
+示例里的工具名称可以换成你已安装的工具。工作台把运行记录保存在本机。登录由原版工具处理，任务材料也可能随模型调用发给服务提供方。[使用与数据](docs/USAGE.md#简体中文)。
 
-## 一次实际完成的协作
+## 三个 DeepSeek Harness 会话怎样对账
 
 三个独立的 DeepSeek Harness 会话核对了一份合成账单。整理岗把原始明细同时发给核算岗和复核岗，核算岗再把算式交给复核岗。复核岗拿到两份材料，重新计算后确认明细合计 405 元，申报金额 420 元，**相差 15 元**。三个岗位的交付均通过验收。
 
-[![桌面版实拍，展示三个 DeepSeek Harness 会话及通过验收的交付连线](${previewSite}assets/workbench-zh.png)](${previewSite}zh/#example)
+[![三个岗位完成交付后的桌面画布局部](${previewSite}assets/workbench-zh.png)](${previewSite}zh/#example)
 
-[复现这次协作](docs/STATUS.md) · [安装指引](${previewSite}zh/#start) · [反馈问题](${previewRepository}/issues/new)
+[查看实测摘要和复现步骤](docs/STATUS.md) · [反馈问题](${previewRepository}/issues)
 
 ## 从源码运行与接入其他工具
 

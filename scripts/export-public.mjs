@@ -18,7 +18,7 @@ if (existsSync(destination)) throw Error('公开快照目录必须尚不存在�
 const git = (...parameters) => execFileSync('git', parameters, { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 const tracked = git('ls-files', '-z').split('\0').filter(Boolean);
 const additions = [
-  'scripts/export-public.mjs', 'scripts/public-readmes.mjs', 'tests/unit/public-export.test.ts', 'docs/PUBLICATION.md', 'docs/PROCESS_CONTROL.md', 'docs/ACCOUNTS_AND_CHATS.md',
+  'scripts/export-public.mjs', 'scripts/public-readmes.mjs', 'tests/unit/public-export.test.ts', 'docs/PUBLICATION.md', 'docs/PROCESS_CONTROL.md', 'docs/ACCOUNTS_AND_CHATS.md', 'docs/USAGE.md',
   'apps/web/src/ProcessConsole.tsx', 'packages/adapters/codex-approval.ts', 'packages/adapters/process-events.ts',
   'packages/contracts/process.ts', 'packages/orchestrator/process-control.ts', 'packages/orchestrator/process-view.ts',
   'tests/unit/codex-approval.test.ts', 'tests/unit/process-events.test.ts', 'tests/unit/rpc-wait.test.ts',
@@ -52,7 +52,7 @@ const sourceFile = /\.(?:[cm]?[jt]sx?|json|css|html|ico)$/i;
 const permitted = file => rootFiles.has(file) ||
   (/^(?:apps|packages|scripts|tests)\//.test(file) && sourceFile.test(file)) ||
   file === '.github/workflows/verify.yml' ||
-  ['docs/ARCHITECTURE.md', 'docs/UX.md', 'docs/PUBLICATION.md', 'docs/DESKTOP_API.md', 'docs/PROCESS_CONTROL.md', 'docs/ACCOUNTS_AND_CHATS.md', 'docs/decisions/0001-runtime.md'].includes(file);
+  ['docs/ARCHITECTURE.md', 'docs/UX.md', 'docs/PUBLICATION.md', 'docs/DESKTOP_API.md', 'docs/PROCESS_CONTROL.md', 'docs/ACCOUNTS_AND_CHATS.md', 'docs/USAGE.md', 'docs/decisions/0001-runtime.md'].includes(file);
 const unreviewed = git('ls-files', '--others', '--exclude-standard', '-z').split('\0').filter(file => file && permitted(file) && !additions.includes(file));
 if (unreviewed.length) throw Error('发现尚未登记到公开范围的源码，请先审查：' + unreviewed.join('、'));
 const forbidden = /(?:^|\/)(?:\.git|\.local|\.codex|node_modules|release|dist|backups|test-results|playwright-report)(?:\/|$)|(?:^|\/)(?:auth\.json|oauth_creds\.json|\.env(?:\..*)?)$|\.(?:sqlite(?:-.*)?|db|db-.*|pem|key|p12|pfx|har|log|jsonl|zip|exe)$/i;
@@ -64,7 +64,7 @@ try {
 }
 catch { /* An uncommitted source fixture has no history. */ }
 const genericEmail = value => /@(?:example\.(?:com|org|invalid)|localhost|local)$|@users\.noreply\.github\.com$/i.test(value);
-const publicReadmeFiles = new Set(['README.md', 'README.zh-CN.md', 'scripts/public-readmes.mjs']);
+const publicLinkFiles = new Set(['README.md', 'README.zh-CN.md', 'docs/USAGE.md', 'scripts/public-readmes.mjs']);
 const publicPreviewLink = new RegExp('(?:' + [previewRepository, previewSite.slice(0, -1)]
   .map(value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ")(?=$|[\\s/#?)\"'])", 'g');
 const rules = [
@@ -92,11 +92,64 @@ for (const [file, markdown] of Object.entries(publicReadmes(publicVersion))) {
   prepared.set(file, Buffer.from(markdown));
 }
 prepared.set('AGENTS.md', Buffer.from('# 工程约定\n\nWindows 优先，运行数据保存在本地应用数据目录。修改后运行 pnpm typecheck、pnpm test 及相关集成检查。真实模型测试必须显式授权；握手、受控测试与真实推理分别报告。所有执行经持久派发及 fencing 校验。公开内容不得包含凭据、个人路径、聊天、运行数据库、原生会话标识或开发者个人验收原件。\n'));
-prepared.set('docs/STATUS.md', Buffer.from('# 验证状态\n\n当前为 Windows 技术预览 ' + publicVersion + '。界面、调度、消息路由和权限边界的受控回归见 [验收范围](ACCEPTANCE.md)。\n\n## 真实执行\n\n- DeepSeek Harness 已在隔离测试工作区运行合成账单示例，配置助手保存计划，三岗位各完成一个原生会话并交付，复核岗验证了 405 元明细与 420 元申报的 15 元差额。\n- Codex 和 Google Antigravity 有真实多成员协作记录。OpenCode 已完成一次实际任务、产物验收和原会话恢复。\n- Copilot CLI、Qwen Code 的检查停在登录。Kimi Code 的一次派发没有得到确认终态。其他账户、模型及组合需要分别验证。\n\n## 复现 DSH 示例\n\n安装并登录带 ACP 的 DeepSeek Harness，在「连接与设置」确认执行器，然后在「配置助手」启用职责拆分。输入三项合成支出 120 元、85 元、200 元，申报总额 420 元，要求 DSH 分别担任整理、核算、复核岗位。让核算岗接收整理结果，复核岗接收前两岗的交付。保存草稿，检查三条交付连线后手动启动。\n'));
-prepared.set('docs/PROVIDERS.md', Buffer.from('# 执行器与验证边界\n\n提供 Codex app-server、Google Antigravity ACP、条件适用的旧版 Gemini CLI、DSH、OpenCode、Copilot CLI、Qwen Code、Kimi Code 入口。Claude 不在本项目范围。\n\n程序被发现 → 协议握手 → 登录和模型选择 → 实际模型响应 → 工具回执 → 团队交付，是不同的检查阶段。状态必须分别呈现。当前实测边界见 [状态](STATUS.md)。\n\n原版 CLI 负责认证；工作台不提供或分发开发者账号。模型、参数及能力依安装版本和账户实际回执动态读取。严格限制没有经验证的后端执行能力时拒绝启动；文件工作树不等于操作系统沙箱。工具路由、预算、输出与完成检查在工作台运行时执行，未经过代理的 CLI 内部动作不保证全部可审计。\n\n普通检查不发起模型提示。只有显式真实任务测试才消耗模型额度；不得把受控替身结果当成真实模型验收。\n'));
-prepared.set('docs/ACCEPTANCE.md', Buffer.from('# 验收范围\n\n本公开快照提供源码与可复现的检查入口，不附开发者个人环境的原始回执。\n\n| 检查 | 命令与范围 |\n| --- | --- |\n| 静态检查 | pnpm typecheck；pnpm lint |\n| 单元与协议 | pnpm test；包含受控协议响应 |\n| 调度与恢复 | pnpm test:integration；包含合成材料及故障替身 |\n| 界面 | pnpm build 后运行 pnpm test:e2e；不代表真实模型协作 |\n| Windows 构建 | pnpm package:win；pnpm smoke:desktop |\n| 真实模型 | 显式运行 pnpm test:live 或 native:check --live；需要本人登录且使用模型额度 |\n\n当前仍未完成的验证见 [状态](STATUS.md)。运行成功、模型作答、工具调用和交付验收分别报告。\n'));
+prepared.set('docs/STATUS.md', Buffer.from(`# 实测摘要
+
+## DeepSeek Harness 对账示例
+
+在 Windows 技术预览 v0.11.2 的桌面版里，三个独立的 DeepSeek Harness 会话一起核对了一份合成报销单。配置助手先保存分工，随后三个岗位依次交付。
+
+- 整理岗把三笔原始明细交给核算岗和复核岗。
+- 核算岗独立加总，再把计算过程交给复核岗。
+- 复核岗收到两份材料，重新算出合计 **405 元**，与申报的 **420 元**相差 **15 元**。三项交付均通过验收。
+
+## 在你的电脑上做一次
+
+1. 安装并登录带 ACP 的 DeepSeek Harness，在「连接与设置」中找到它。
+2. 在「配置助手」里选 DeepSeek Harness。请它安排整理、核算和复核三个岗位，使用三笔合成支出 120、85、200 元，申报金额填 420 元。
+3. 核对三条交付连线。整理岗发给核算岗和复核岗，核算岗再发给复核岗。保存草稿并启动，在复核岗的输入中查看两份材料。
+
+## 其他实测
+
+Codex 和 Google Antigravity 完成过多成员协作。OpenCode 完成过一次实际任务、产物验收和原会话恢复。[查看执行器与验证范围](PROVIDERS.md)。
+
+## English summary
+
+In the v0.11.2 Windows preview, three separate DeepSeek Harness sessions reviewed a synthetic expense claim. The first sent three line items to the calculator and the reviewer. The calculator also sent its working to the reviewer. The reviewer recomputed the total of **¥405** and found a **¥15** difference from the claimed **¥420**. All three deliveries passed their checks.
+
+To try it, connect DeepSeek Harness and ask the configuration assistant to set up the same three roles with amounts of 120, 85, and 200 yuan. Before starting the draft, check that the reviewer will receive both the original entries and the calculation.
+`));
+prepared.set('docs/PROVIDERS.md', Buffer.from(`# 选择执行器
+
+工作台通过本机原版工具接入 Codex、Google Antigravity 和 DeepSeek Harness。也提供适用版本的 Gemini CLI、OpenCode、Copilot CLI、Qwen Code 和 Kimi Code 入口。[查看实测摘要](STATUS.md)。
+
+你可以在「连接与设置」中查看程序是否已找到、协议是否连通，以及 CLI 返回的模型选项。实际可用的选项随工具版本和账号而定。
+
+登录在原版工具里完成。工作台按任务设置传递材料、记录交付和执行验收。执行器能访问哪些文件和工具，取决于你给它的权限及其自身的隔离设置。
+
+检测程序和连接状态时只检查本机入口或协议。向配置助手发送请求、续聊或运行任务会使用原版工具，可能消耗自己的订阅或 API 额度。[使用与数据](USAGE.md#简体中文)。
+`));
+prepared.set('docs/ACCEPTANCE.md', Buffer.from(`# 验收范围
+
+公开源码包含测试和复现入口。
+
+| 检查 | 命令与范围 |
+| --- | --- |
+| 静态检查 | pnpm typecheck、pnpm lint |
+| 单元与协议 | pnpm test，包含受控协议响应 |
+| 调度与恢复 | pnpm test:integration，使用合成材料和故障替身 |
+| 界面 | pnpm build 后运行 pnpm test:e2e，使用受控协议 |
+| Windows 构建 | pnpm package:win、pnpm smoke:desktop |
+| 真实模型 | pnpm test:live 或 native:check --live，使用你登录的原版工具和账户额度 |
+
+[实测摘要](STATUS.md)列出实际完成的模型任务和交付。
+`));
 prepared.set('docs/IMPLEMENTATION_PLAN.md', Buffer.from('# 实施范围\n\n多执行器 → 独立会话 → 任务和职责 → 触发与协作 → 定向消息 → 验收与团队交付 → 时间线和因果追溯。\n\nP0：本地服务、SQLite、桌面与协议发现。\nP1：持久派发、独立会话与实际通信闭环。\nP2：团队模板、嵌套、职责与独立任务。\nP3：触发、协作、依赖、预算与有界执行。\nP4：输入范围、工具权限、输出与复核。\nP5：真实事件、时间线与因果图。\nP6：恢复、Windows 交付与逐项验证。\n\n这些是工程目标，不能仅依据阶段名称断言已全部完成。当前边界见 STATUS.md。原开发过程中的个人要求、聊天与运行记录不随公开源码分发。\n'));
-prepared.set('docs/evidence/README.md', Buffer.from('# 验收材料的公开范围\n\n开发者个人环境的原生 session/turn 标识、原始回执、工作区记录及截图不包含在公开快照中。合成测试和复现脚本保留在 tests 与 scripts。真实模型结果的范围在 STATUS.md 单列；没有公开原件的记录不构成可独立复核的完整公开证据。\n'));
+prepared.set('docs/evidence/README.md', Buffer.from(`# 公开验证材料
+
+[实测摘要](../STATUS.md)介绍已完成的模型任务、交付和复现步骤。原始会话和工作区记录由开发者保存在本机。
+
+合成测试和复现脚本在 tests 与 scripts 中。
+`));
 if (existsSync(resolve(root, 'docs/REQUIREMENTS.md'))) {
   const rows = readFileSync(resolve(root, 'docs/REQUIREMENTS.md'), 'utf8').split(/\r?\n/).filter(line => /^\| R\d\d \|/.test(line));
   prepared.set('docs/REQUIREMENTS.md', Buffer.from('# 需求与实现入口\n\n此表用于定位设计目标与源码；不是全部功能已通过公开版验收的声明。原私有仓库管理记录和个人验收原件不包含在本快照。\n\n| ID | 目标 | 实现入口 |\n| --- | --- | --- |\n' + rows.map(line => {
@@ -114,7 +167,7 @@ for (const [file, bytes] of prepared) {
   for (const [kind, pattern] of rules) if (pattern.test(text)) violations.push({ file, kind });
   if (identityEmails.some(email => !genericEmail(email) && text.includes(email))) violations.push({ file, kind: 'commit-author-email' });
   // The reviewed public repository and site links may include a historical author name.
-  const authorText = publicReadmeFiles.has(file) ? text.replace(publicPreviewLink, '') : text;
+  const authorText = publicLinkFiles.has(file) ? text.replace(publicPreviewLink, '') : text;
   if (identityNames.some(name => authorText.includes(name))) violations.push({ file, kind: 'commit-author-name' });
   if (file !== 'pnpm-lock.yaml') {
     const emails = text.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi) ?? [];

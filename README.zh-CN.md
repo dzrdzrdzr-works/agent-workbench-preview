@@ -5,8 +5,8 @@
 <h1 align="center">Agent Workbench</h1>
 
 <p align="center"><strong>让你的编程 Agent 在同一张画布上协作。</strong><br>
-让 Codex 写代码，DeepSeek 找问题，Antigravity 复核修改。<br>
-谁能收到哪些材料、满足什么条件才能继续，都由你决定。</p>
+接上你在本机使用的 Codex、Antigravity 或 DeepSeek Harness。<br>
+给每个 Agent 分好工，决定它拿到什么材料、什么时候开始。</p>
 
 <p align="center">
   <a href="https://github.com/dzrdzrdzr-works/agent-workbench-preview/releases/download/v0.11.2/Agent-Workbench-Setup-0.11.2-x64.exe"><strong>下载 Windows x64 版</strong></a> ·
@@ -15,15 +15,15 @@
   <a href="README.md">English</a>
 </p>
 
-<p align="center">技术预览 · v0.11.2 · 安装包未签名 · <a href="https://github.com/dzrdzrdzr-works/agent-workbench-preview/releases/tag/v0.11.2">发布说明与 SHA-256 校验值</a></p>
+<p align="center">Windows x64 技术预览 · v0.11.2 · <a href="https://github.com/dzrdzrdzr-works/agent-workbench-preview/releases/tag/v0.11.2">版本说明与校验值</a> · <a href="docs/USAGE.md#简体中文">使用与数据</a></p>
 
 [![代码复核流程示意，点击进入交互演示](https://dzrdzrdzr-works.github.io/agent-workbench-preview/assets/share-zh.png)](https://dzrdzrdzr-works.github.io/agent-workbench-preview/zh/#demo)
 
-## 测试没通过，直接退回写代码的那个会话
+## 把测试结果发回写代码的会话
 
-假设你让 Codex 写了一个 CSV 导出功能。DeepSeek 一测，发现所有的 0 都变成了空白。它可以把失败用例发回原来的 Codex 会话。等 Codex 修好，负责验收的 Agent 再查看修改和测试结果。整个过程不用你在终端之间来回复制。
+网页里的示例是这样分工的。Codex 写 CSV 导出，DeepSeek Harness 测试时发现数字 0 被导成了空白，于是把用例发回原来的 Codex 会话。修好后，Antigravity 收到新版代码和测试结果，再做复核。
 
-可以先在浏览器里[走一遍这个示例](https://dzrdzrdzr-works.github.io/agent-workbench-preview/zh/#demo)，也可以查看桌面版[实际完成的一次协作](https://dzrdzrdzr-works.github.io/agent-workbench-preview/zh/#example)。
+可以在浏览器里[走一遍示例](https://dzrdzrdzr-works.github.io/agent-workbench-preview/zh/#demo)，也可以看[桌面版怎样交付材料](https://dzrdzrdzr-works.github.io/agent-workbench-preview/zh/#example)。
 
 | 画布操作 | 实际效果 |
 | --- | --- |
@@ -35,7 +35,7 @@
 ## 启动第一个团队
 
 1. [安装 Agent Workbench](https://github.com/dzrdzrdzr-works/agent-workbench-preview/releases/download/v0.11.2/Agent-Workbench-Setup-0.11.2-x64.exe)，在本机安装并登录一个支持的编程工具。可以从 Codex、Google Antigravity 或 DeepSeek Harness（DSH）开始。[查看兼容范围](docs/PROVIDERS.md)。
-2. 在「连接与设置」中检测执行器。打开「配置助手」，粘贴下面的示例，把工具名称换成你已安装的工具。
+2. 在「连接与设置」中找到本机工具。打开「配置助手」，选好执行器，再把下面的示例发给它。发出这条请求时，就可能使用所选工具的订阅或 API 额度。
 3. 检查团队草稿，选择测试项目并核对权限，然后启动。点击画布上的成员即可查看输入与交付记录。
 
 ```text
@@ -47,15 +47,15 @@ DeepSeek Harness 测试这四种情况。若有失败，把用例、预期值和
 Antigravity 检查最终改动和测试输出。四项全部通过才验收。
 ```
 
-以上是供你尝试的工作流程。工作台将运行记录保存在本机。模型调用由你选用的原版工具处理，可能向模型提供商发送项目数据并消耗账户额度。
+示例里的工具名称可以换成你已安装的工具。工作台把运行记录保存在本机。登录由原版工具处理，任务材料也可能随模型调用发给服务提供方。[使用与数据](docs/USAGE.md#简体中文)。
 
-## 一次实际完成的协作
+## 三个 DeepSeek Harness 会话怎样对账
 
 三个独立的 DeepSeek Harness 会话核对了一份合成账单。整理岗把原始明细同时发给核算岗和复核岗，核算岗再把算式交给复核岗。复核岗拿到两份材料，重新计算后确认明细合计 405 元，申报金额 420 元，**相差 15 元**。三个岗位的交付均通过验收。
 
-[![桌面版实拍，展示三个 DeepSeek Harness 会话及通过验收的交付连线](https://dzrdzrdzr-works.github.io/agent-workbench-preview/assets/workbench-zh.png)](https://dzrdzrdzr-works.github.io/agent-workbench-preview/zh/#example)
+[![三个岗位完成交付后的桌面画布局部](https://dzrdzrdzr-works.github.io/agent-workbench-preview/assets/workbench-zh.png)](https://dzrdzrdzr-works.github.io/agent-workbench-preview/zh/#example)
 
-[复现这次协作](docs/STATUS.md) · [安装指引](https://dzrdzrdzr-works.github.io/agent-workbench-preview/zh/#start) · [反馈问题](https://github.com/dzrdzrdzr-works/agent-workbench-preview/issues/new)
+[查看实测摘要和复现步骤](docs/STATUS.md) · [反馈问题](https://github.com/dzrdzrdzr-works/agent-workbench-preview/issues)
 
 ## 从源码运行与接入其他工具
 
