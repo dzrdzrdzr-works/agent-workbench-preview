@@ -67,10 +67,12 @@ it('已审查的新生产文件不会因尚未提交而遗漏，未登记的新�
   expect(existsSync(join(out, 'docs/DESKTOP_API.md'))).toBe(true);
   const english = readFileSync(join(out, 'README.md'), 'utf8');
   const chinese = readFileSync(join(out, 'README.zh-CN.md'), 'utf8');
-  expect(english).toContain('Turn a task brief into a runnable agent team.');
-  expect(english).toContain('[简体中文](README.zh-CN.md)');
-  expect(chinese).toContain('能实际运行、逐项验收的多 Agent 团队画布');
-  expect(chinese).toContain('[English](README.md)');
+  expect(english).toContain('href="README.zh-CN.md"');
+  expect(english).toContain('/#demo');
+  expect(english).toContain('assets/share-en.png');
+  expect(chinese).toContain('href="README.md"');
+  expect(chinese).toContain('/zh/#demo');
+  expect(chinese).toContain('assets/share-zh.png');
   writeFileSync(join(root, 'apps/web/src/Unreviewed.tsx'), 'export const unreviewed = true;');
   const result = spawnSync(process.execPath, [script, '--root', root, '--out', out + '-next'], { encoding: 'utf8' });
   expect(result.status).not.toBe(0); expect(result.stderr).toContain('Unreviewed.tsx');

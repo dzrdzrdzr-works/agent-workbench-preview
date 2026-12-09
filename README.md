@@ -1,54 +1,71 @@
-# Agent Workbench
+<p align="center">
+  <a href="https://dzrdzrdzr-works.github.io/agent-workbench-preview/"><img src="https://dzrdzrdzr-works.github.io/agent-workbench-preview/assets/mark.svg" width="64" height="64" alt=""></a>
+</p>
 
-English · [简体中文](README.zh-CN.md)
+<h1 align="center">Agent Workbench</h1>
 
-**Turn a task brief into a runnable agent team.**
+<p align="center"><strong>Put your coding agents on one canvas.</strong><br>
+Let Codex write a patch, DeepSeek test it, and Antigravity review the fix.<br>
+Choose what each agent receives and when work can move on.</p>
 
-A Windows desktop preview for role-based multi-agent orchestration. Plan with responsibilities and acceptance criteria, connect native Codex, Antigravity, or DeepSeek Harness (DSH), and verify what each agent actually receives and delivers.
+<p align="center">
+  <a href="https://github.com/dzrdzrdzr-works/agent-workbench-preview/releases/download/v0.11.2/Agent-Workbench-Setup-0.11.2-x64.exe"><strong>Download for Windows x64</strong></a> ·
+  <a href="https://dzrdzrdzr-works.github.io/agent-workbench-preview/#demo">Try the interactive demo</a> ·
+  <a href="https://dzrdzrdzr-works.github.io/agent-workbench-preview/">Website</a> ·
+  <a href="README.zh-CN.md">简体中文</a>
+</p>
 
-**[Download Windows x64](https://github.com/dzrdzrdzr-works/agent-workbench-preview/releases/download/v0.11.2/Agent-Workbench-Setup-0.11.2-x64.exe)** · [Project website](https://dzrdzrdzr-works.github.io/agent-workbench-preview/) · [Release notes and checksums](https://github.com/dzrdzrdzr-works/agent-workbench-preview/releases/tag/v0.11.2)
+<p align="center">Technical preview · v0.11.2 · Unsigned installer · <a href="https://github.com/dzrdzrdzr-works/agent-workbench-preview/releases/tag/v0.11.2">Release notes and SHA-256</a></p>
 
-Windows x64 technical preview · v0.11.2
+[![Illustrated code review on the Agent Workbench canvas. Open the interactive walkthrough.](https://dzrdzrdzr-works.github.io/agent-workbench-preview/assets/share-en.png)](https://dzrdzrdzr-works.github.io/agent-workbench-preview/#demo)
 
-[![Agent Workbench showing three DSH roles and their accepted handoffs](https://dzrdzrdzr-works.github.io/agent-workbench-preview/assets/workbench-en.png)](https://dzrdzrdzr-works.github.io/agent-workbench-preview/#example)
+## When a test fails, send it back to the agent that wrote the patch
 
-*A completed DSH run in the Agent Workbench canvas.*
+Imagine a CSV exporter that silently turns every zero into a blank cell. A reviewer can send the failing test back to the original coding session. The final reviewer gets the revised patch and test output, without you copying messages between terminals.
 
-## How the canvas works
+[Step through the example](https://dzrdzrdzr-works.github.io/agent-workbench-preview/#demo) in your browser, or [see a completed run](https://dzrdzrdzr-works.github.io/agent-workbench-preview/#example) from the desktop app.
 
-- **Plan by role.** Give the configuration assistant a goal. It proposes editable responsibilities with inputs, deliverables, and acceptance conditions.
-- **Connect agents with two kinds of links.** Use a required message link when A needs a reply from B to continue. Use a handoff link when B needs an accepted deliverable from A as input.
-- **Follow the run.** Inspect the actual inputs, model, tool receipts, and delivery status for each role. External agents can use local MCP to preview plans, update drafts, and check runs.
-
-## A verified three-role run
-
-The configuration assistant planned a synthetic invoice reconciliation. Three native DSH sessions carried it out, and all three deliveries passed acceptance.
-
-| Role | Actual handoff |
+| On the canvas | What happens |
 | --- | --- |
-| A · Prepare | Shared the original line items with both B and C. |
-| B · Calculate | Used A's records to calculate the total and sent the arithmetic to C. |
-| C · Review | Recomputed the total using A's records and compared it with B's result. |
+| Assign a responsibility | Give each agent its own session, inputs, expected output and acceptance criteria. You can use the same tool for several roles. |
+| Ask for a reply | A required message link lets one agent ask another for work and wait for its answer. |
+| Pass work forward | A handoff link waits for an accepted deliverable and passes it to the next agent. |
+| Inspect a decision | Check the inputs Workbench sent, the tool results it recorded and the exact version that passed review. Pause new work or intervene at a checkpoint. |
 
-The line items totaled **¥405** against a reported **¥420**. C independently confirmed the **¥15** difference. [Verification status](docs/STATUS.md)
+## Run your first team
 
-## Get started
+1. [Install Agent Workbench](https://github.com/dzrdzrdzr-works/agent-workbench-preview/releases/download/v0.11.2/Agent-Workbench-Setup-0.11.2-x64.exe) and sign in to a supported coding CLI on your machine. Start with Codex, Google Antigravity or DeepSeek Harness (DSH). [Check compatibility](docs/PROVIDERS.md).
+2. Detect the CLI in **Connections & Settings**. Open the configuration assistant and paste the example below. Replace the tools with ones you have installed.
+3. Review the draft, choose a test project and check permissions before starting. Select a role on the canvas to inspect its inputs and deliveries.
 
-1. Download the Windows preview. Install and sign in to one of the supported native executors.
-2. Open **Connections & Settings** to detect it, then describe your goal in the configuration assistant.
-3. Review the roles and links in the draft, start the run, and inspect the deliveries.
+```text
+Draft a team to review a JavaScript CSV exporter. Wait for me to start it.
 
-[Desktop API and MCP](docs/DESKTOP_API.md) · [Process controls](docs/PROCESS_CONTROL.md) · [Executor compatibility](docs/PROVIDERS.md)
+Codex implements the exporter. Preserve 0 and false. Leave null and undefined blank.
+DeepSeek Harness tests those four cases. Send any failing case back to Codex
+with the expected and actual output. Ask Codex to fix it and rerun the tests.
+Antigravity reviews the final patch and test output. Accept only if all four pass.
+```
 
-## Build from source
+This is a suggested workflow. The app stores run records locally. Your chosen CLI handles authentication and may send project data to its model provider or use your subscription quota.
 
-Requires Node.js 24.13–24.x and pnpm 11.8.0.
+## Inside a completed run
+
+Three separate DeepSeek Harness sessions checked a synthetic invoice. The first sent the original entries to both the calculator and the reviewer. The reviewer received the calculation too, so it could recompute the total and confirm a **¥15 difference** between ¥405 in entries and the reported ¥420. All three deliveries passed acceptance.
+
+[![Desktop screenshot of three DeepSeek Harness sessions and their accepted handoffs](https://dzrdzrdzr-works.github.io/agent-workbench-preview/assets/workbench-en.png)](https://dzrdzrdzr-works.github.io/agent-workbench-preview/#example)
+
+[Reproduce the run](docs/STATUS.md) · [Read the setup guide](https://dzrdzrdzr-works.github.io/agent-workbench-preview/#start) · [Report an issue](https://github.com/dzrdzrdzr-works/agent-workbench-preview/issues/new)
+
+## Build and integrate
+
+From the repository root, use Node.js 24.13 or later in the 24.x series and pnpm 11.8.0.
 
 ```powershell
 pnpm install --frozen-lockfile
 pnpm desktop:dev
 ```
 
-Run `pnpm package:win` to build the Windows installer. [Checks and verification scope](docs/ACCEPTANCE.md)
+Run `pnpm package:win` to build the Windows installer. The local [desktop API and MCP server](docs/DESKTOP_API.md) also let another agent preview plans, edit drafts and check progress.
 
-Workspace data and run records are saved locally. Model calls use the account and executor that you configure. This repository provides the technical-preview source for inspection. [Publication scope](docs/PUBLICATION.md)
+[Process controls](docs/PROCESS_CONTROL.md) · [Tests and verification](docs/ACCEPTANCE.md) · [Source snapshot contents](docs/PUBLICATION.md) · [All releases](https://github.com/dzrdzrdzr-works/agent-workbench-preview/releases)

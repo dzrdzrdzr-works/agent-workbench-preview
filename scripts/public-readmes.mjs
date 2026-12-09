@@ -12,115 +12,149 @@ export function publicReadmes(version) {
   const versionLabel = taggedVersion ? ` · v${taggedVersion}` : '';
 
   return {
-    'README.md': `# Agent Workbench
+    'README.md': `<p align="center">
+  <a href="${previewSite}"><img src="${previewSite}assets/mark.svg" width="64" height="64" alt=""></a>
+</p>
 
-English · [简体中文](README.zh-CN.md)
+<h1 align="center">Agent Workbench</h1>
 
-**Turn a task brief into a runnable agent team.**
+<p align="center"><strong>Put your coding agents on one canvas.</strong><br>
+Let Codex write a patch, DeepSeek test it, and Antigravity review the fix.<br>
+Choose what each agent receives and when work can move on.</p>
 
-A Windows desktop preview for role-based multi-agent orchestration. Plan with responsibilities and acceptance criteria, connect native Codex, Antigravity, or DeepSeek Harness (DSH), and verify what each agent actually receives and delivers.
+<p align="center">
+  <a href="${installer}"><strong>Download for Windows x64</strong></a> ·
+  <a href="${previewSite}#demo">Try the interactive demo</a> ·
+  <a href="${previewSite}">Website</a> ·
+  <a href="README.zh-CN.md">简体中文</a>
+</p>
 
-**[Download Windows x64](${installer})** · [Project website](${previewSite}) · [Release notes and checksums](${release})
+<p align="center">Technical preview${versionLabel} · Unsigned installer · <a href="${release}">Release notes and SHA-256</a></p>
 
-Windows x64 technical preview${versionLabel}
+[![Illustrated code review on the Agent Workbench canvas. Open the interactive walkthrough.](${previewSite}assets/share-en.png)](${previewSite}#demo)
 
-[![Agent Workbench showing three DSH roles and their accepted handoffs](${previewSite}assets/workbench-en.png)](${previewSite}#example)
+## When a test fails, send it back to the agent that wrote the patch
 
-*A completed DSH run in the Agent Workbench canvas.*
+Imagine a CSV exporter that silently turns every zero into a blank cell. A reviewer can send the failing test back to the original coding session. The final reviewer gets the revised patch and test output, without you copying messages between terminals.
 
-## How the canvas works
+[Step through the example](${previewSite}#demo) in your browser, or [see a completed run](${previewSite}#example) from the desktop app.
 
-- **Plan by role.** Give the configuration assistant a goal. It proposes editable responsibilities with inputs, deliverables, and acceptance conditions.
-- **Connect agents with two kinds of links.** Use a required message link when A needs a reply from B to continue. Use a handoff link when B needs an accepted deliverable from A as input.
-- **Follow the run.** Inspect the actual inputs, model, tool receipts, and delivery status for each role. External agents can use local MCP to preview plans, update drafts, and check runs.
-
-## A verified three-role run
-
-The configuration assistant planned a synthetic invoice reconciliation. Three native DSH sessions carried it out, and all three deliveries passed acceptance.
-
-| Role | Actual handoff |
+| On the canvas | What happens |
 | --- | --- |
-| A · Prepare | Shared the original line items with both B and C. |
-| B · Calculate | Used A's records to calculate the total and sent the arithmetic to C. |
-| C · Review | Recomputed the total using A's records and compared it with B's result. |
+| Assign a responsibility | Give each agent its own session, inputs, expected output and acceptance criteria. You can use the same tool for several roles. |
+| Ask for a reply | A required message link lets one agent ask another for work and wait for its answer. |
+| Pass work forward | A handoff link waits for an accepted deliverable and passes it to the next agent. |
+| Inspect a decision | Check the inputs Workbench sent, the tool results it recorded and the exact version that passed review. Pause new work or intervene at a checkpoint. |
 
-The line items totaled **¥405** against a reported **¥420**. C independently confirmed the **¥15** difference. [Verification status](docs/STATUS.md)
+## Run your first team
 
-## Get started
+1. [Install Agent Workbench](${installer}) and sign in to a supported coding CLI on your machine. Start with Codex, Google Antigravity or DeepSeek Harness (DSH). [Check compatibility](docs/PROVIDERS.md).
+2. Detect the CLI in **Connections & Settings**. Open the configuration assistant and paste the example below. Replace the tools with ones you have installed.
+3. Review the draft, choose a test project and check permissions before starting. Select a role on the canvas to inspect its inputs and deliveries.
 
-1. Download the Windows preview. Install and sign in to one of the supported native executors.
-2. Open **Connections & Settings** to detect it, then describe your goal in the configuration assistant.
-3. Review the roles and links in the draft, start the run, and inspect the deliveries.
+\`\`\`text
+Draft a team to review a JavaScript CSV exporter. Wait for me to start it.
 
-[Desktop API and MCP](docs/DESKTOP_API.md) · [Process controls](docs/PROCESS_CONTROL.md) · [Executor compatibility](docs/PROVIDERS.md)
+Codex implements the exporter. Preserve 0 and false. Leave null and undefined blank.
+DeepSeek Harness tests those four cases. Send any failing case back to Codex
+with the expected and actual output. Ask Codex to fix it and rerun the tests.
+Antigravity reviews the final patch and test output. Accept only if all four pass.
+\`\`\`
 
-## Build from source
+This is a suggested workflow. The app stores run records locally. Your chosen CLI handles authentication and may send project data to its model provider or use your subscription quota.
 
-Requires Node.js 24.13–24.x and pnpm 11.8.0.
+## Inside a completed run
+
+Three separate DeepSeek Harness sessions checked a synthetic invoice. The first sent the original entries to both the calculator and the reviewer. The reviewer received the calculation too, so it could recompute the total and confirm a **¥15 difference** between ¥405 in entries and the reported ¥420. All three deliveries passed acceptance.
+
+[![Desktop screenshot of three DeepSeek Harness sessions and their accepted handoffs](${previewSite}assets/workbench-en.png)](${previewSite}#example)
+
+[Reproduce the run](docs/STATUS.md) · [Read the setup guide](${previewSite}#start) · [Report an issue](${previewRepository}/issues/new)
+
+## Build and integrate
+
+From the repository root, use Node.js 24.13 or later in the 24.x series and pnpm 11.8.0.
 
 \`\`\`powershell
 pnpm install --frozen-lockfile
 pnpm desktop:dev
 \`\`\`
 
-Run \`pnpm package:win\` to build the Windows installer. [Checks and verification scope](docs/ACCEPTANCE.md)
+Run \`pnpm package:win\` to build the Windows installer. The local [desktop API and MCP server](docs/DESKTOP_API.md) also let another agent preview plans, edit drafts and check progress.
 
-Workspace data and run records are saved locally. Model calls use the account and executor that you configure. This repository provides the technical-preview source for inspection. [Publication scope](docs/PUBLICATION.md)
+[Process controls](docs/PROCESS_CONTROL.md) · [Tests and verification](docs/ACCEPTANCE.md) · [Source snapshot contents](docs/PUBLICATION.md) · [All releases](${releases})
 `,
-    'README.zh-CN.md': `# Agent Workbench
+    'README.zh-CN.md': `<p align="center">
+  <a href="${previewSite}zh/"><img src="${previewSite}assets/mark.svg" width="64" height="64" alt=""></a>
+</p>
 
-[English](README.md) · 简体中文
+<h1 align="center">Agent Workbench</h1>
 
-**把一句任务目标，变成能实际运行、逐项验收的多 Agent 团队画布。**
+<p align="center"><strong>让你的编程 Agent 在同一张画布上协作。</strong><br>
+让 Codex 写代码，DeepSeek 找问题，Antigravity 复核修改。<br>
+谁能收到哪些材料、满足什么条件才能继续，都由你决定。</p>
 
-面向 Windows 的本地协作工作台。按职责写清分工和验收标准，接入你自己的 Codex、Antigravity 或 DeepSeek Harness（DSH），逐个核对成员收到的输入和完成的交付。
+<p align="center">
+  <a href="${installer}"><strong>下载 Windows x64 版</strong></a> ·
+  <a href="${previewSite}zh/#demo">体验交互演示</a> ·
+  <a href="${previewSite}zh/">项目主页</a> ·
+  <a href="README.md">English</a>
+</p>
 
-**[下载 Windows x64](${installer})** · [项目主页](${previewSite}zh/) · [发布说明和校验文件](${release})
+<p align="center">技术预览${versionLabel} · 安装包未签名 · <a href="${release}">发布说明与 SHA-256 校验值</a></p>
 
-Windows x64 技术预览${versionLabel}
+[![代码复核流程示意，点击进入交互演示](${previewSite}assets/share-zh.png)](${previewSite}zh/#demo)
 
-[![Agent Workbench 画布上的三个 DSH 岗位和已完成的交付连线](${previewSite}assets/workbench-zh.png)](${previewSite}zh/#example)
+## 测试没通过，直接退回写代码的那个会话
 
-*已实际运行完成的 DSH 三岗画布。*
+假设你让 Codex 写了一个 CSV 导出功能。DeepSeek 一测，发现所有的 0 都变成了空白。它可以把失败用例发回原来的 Codex 会话。等 Codex 修好，负责验收的 Agent 再查看修改和测试结果。整个过程不用你在终端之间来回复制。
 
-## 画布怎样协作
+可以先在浏览器里[走一遍这个示例](${previewSite}zh/#demo)，也可以查看桌面版[实际完成的一次协作](${previewSite}zh/#example)。
 
-- **按职责组队。** 告诉配置助手你要达成的目标。助手为每个岗位写明工作、输入、交付物和验收条件，你可以在启动前修改。
-- **两种连线。** A 派活给 B 并等待回信时，用必答消息连线。B 要等 A 的产物通过验收再开始时，用交付连线，将结果作为 B 的输入。
-- **核对实际执行。** 查看各岗位真实收到的材料、所用模型、工具回执和交付状态。外部 Agent 可以通过本机 MCP 预览配置、修改草稿和查询运行结果。
-
-## 一次真实三岗位运行
-
-配置助手为一份合成账单排好职责，三个岗位各自通过原生 DSH 会话执行，交付都已验收。
-
-| 岗位 | 实际交接 |
+| 画布操作 | 实际效果 |
 | --- | --- |
-| A · 凭据整理 | 把原始明细同时交给 B 和 C。 |
-| B · 独立核算 | 根据 A 的明细求和，将算式交给 C。 |
-| C · 独立复核 | 用 A 的原始明细独立重算，再和 B 的结果核对。 |
+| 按职责分工 | 每个成员有独立会话，可单独指定输入、交付物和验收条件。同一种工具也能承担多个岗位。 |
+| 等待回复 | 用必答消息连线，让一个成员向另一个成员派活并等待回信。 |
+| 移交结果 | 用交付连线，让下游等到上游产物通过验收，再接收它作为输入。 |
+| 核对执行过程 | 查看工作台实际发了什么、记录了哪些工具结果、哪个版本通过了验收。可以暂停派发，也可以在检查点介入。 |
 
-明细合计 **405 元**，申报总额 **420 元**。C 逐笔重算后确认差额 **15 元**。 [验证状态](docs/STATUS.md)
+## 启动第一个团队
 
-## 开始使用
+1. [安装 Agent Workbench](${installer})，在本机安装并登录一个支持的编程工具。可以从 Codex、Google Antigravity 或 DeepSeek Harness（DSH）开始。[查看兼容范围](docs/PROVIDERS.md)。
+2. 在「连接与设置」中检测执行器。打开「配置助手」，粘贴下面的示例，把工具名称换成你已安装的工具。
+3. 检查团队草稿，选择测试项目并核对权限，然后启动。点击画布上的成员即可查看输入与交付记录。
 
-1. 下载 Windows 预览版，安装并登录一个支持的原版执行器。
-2. 在「连接与设置」检测执行器，再用配置助手描述你想完成的目标。
-3. 检查草稿中的职责与连线，启动任务并查看交付。
+\`\`\`text
+为 JavaScript 的 CSV 导出功能创建一个团队草稿，等我手动启动。
 
-[桌面 API 和 MCP](docs/DESKTOP_API.md) · [执行过程控制](docs/PROCESS_CONTROL.md) · [执行器适配范围](docs/PROVIDERS.md)
+Codex 实现导出功能。保留 0 和 false，遇到 null 和 undefined 时留空。
+DeepSeek Harness 测试这四种情况。若有失败，把用例、预期值和实际值发回 Codex，
+请它修复并重新运行测试。
+Antigravity 检查最终改动和测试输出。四项全部通过才验收。
+\`\`\`
 
-## 从源码运行
+以上是供你尝试的工作流程。工作台将运行记录保存在本机。模型调用由你选用的原版工具处理，可能向模型提供商发送项目数据并消耗账户额度。
 
-需要 Node.js 24.13–24.x 和 pnpm 11.8.0。
+## 一次实际完成的协作
+
+三个独立的 DeepSeek Harness 会话核对了一份合成账单。整理岗把原始明细同时发给核算岗和复核岗，核算岗再把算式交给复核岗。复核岗拿到两份材料，重新计算后确认明细合计 405 元，申报金额 420 元，**相差 15 元**。三个岗位的交付均通过验收。
+
+[![桌面版实拍，展示三个 DeepSeek Harness 会话及通过验收的交付连线](${previewSite}assets/workbench-zh.png)](${previewSite}zh/#example)
+
+[复现这次协作](docs/STATUS.md) · [安装指引](${previewSite}zh/#start) · [反馈问题](${previewRepository}/issues/new)
+
+## 从源码运行与接入其他工具
+
+使用 Node.js 24.13 及以上的 24.x 版本和 pnpm 11.8.0，在仓库根目录运行以下命令。
 
 \`\`\`powershell
 pnpm install --frozen-lockfile
 pnpm desktop:dev
 \`\`\`
 
-使用 \`pnpm package:win\` 构建 Windows 安装包。 [检查与验收范围](docs/ACCEPTANCE.md)
+运行 \`pnpm package:win\` 可构建 Windows 安装包。其他 Agent 也可以通过本机[桌面 API 和 MCP 服务](docs/DESKTOP_API.md)预览计划、编辑草稿和查询进度。
 
-工作区和运行记录保存在本机，模型调用使用你所配置的原版执行器与账户。本仓库提供技术预览源码供查阅。 [公开范围](docs/PUBLICATION.md)
+[执行过程控制](docs/PROCESS_CONTROL.md) · [测试与验证范围](docs/ACCEPTANCE.md) · [公开源码范围](docs/PUBLICATION.md) · [全部版本](${releases})
 `,
   };
 }

@@ -1,5 +1,5 @@
 {
-  "createdAt": "2026-12-08T02:04:11.951Z",
+  "createdAt": "2026-12-09T02:59:37.162Z",
   "gitHistoryIncluded": false,
   "rawEvidenceIncluded": false,
   "developerScreenshotsIncluded": false,
@@ -818,8 +818,8 @@
     },
     {
       "path": "scripts/public-readmes.mjs",
-      "bytes": 6243,
-      "sha256": "248e79fd16e4c723ab0893b0190d7d7bec552e9a0fb14a450d5f8fa284b8c526"
+      "bytes": 9443,
+      "sha256": "9f8adf414d0cd6c44361ae523664b5862b4bb2fb2ba300e037a7e2ad7a0b0878"
     },
     {
       "path": "scripts/receipt.ts",
@@ -1108,8 +1108,8 @@
     },
     {
       "path": "tests/unit/public-export.test.ts",
-      "bytes": 6204,
-      "sha256": "f289537c70412dd406503ae47719e0c77e0d5f97c7bf5d01b6eb5f9fcea3f21a"
+      "bytes": 6210,
+      "sha256": "d56ad688f0c6f4a18cc9f8589227d450037db23cd2ba4f28cb15e58ea1410f59"
     },
     {
       "path": "tests/unit/rpc-wait.test.ts",
@@ -1138,13 +1138,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 3121,
-      "sha256": "4e8612bdb18288fd50a7a1638b96c8224c9d1c97b82fd7824c57b33c5e483804"
+      "bytes": 5175,
+      "sha256": "a1466a9a63d649c973ee5b073ca1d938a424f5c367f8cc0f9e0e0c915a3128ec"
     },
     {
       "path": "README.zh-CN.md",
-      "bytes": 2956,
-      "sha256": "be9b4dcd228df823e43327910aff19d4821b1891cbfa1a7baede2130e2353bc9"
+      "bytes": 5200,
+      "sha256": "a8792e64dd5272843343317d07d3b2838f49f4310b906e9795ad46e34250b08a"
     },
     {
       "path": "AGENTS.md",
